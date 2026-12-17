@@ -125,6 +125,10 @@ const config: Config = {
               to: '/docs/evaluation-and-serving/cold-start-and-reranking',
             },
             {
+              label: 'Glossary',
+              to: '/docs/glossary',
+            },
+            {
               label: 'References',
               to: '/docs/references',
             },
