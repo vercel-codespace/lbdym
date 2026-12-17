@@ -55,10 +55,11 @@ slug: /intro
 
 ## 문서 로드맵
 
+- **엔드투엔드 직관**: [추천 요청의 처리 과정](./request-walkthrough) — 구체적인 수치와 함께 실제 사용자 요청 1건이 모든 단계를 거치는 과정을 추적합니다.
 - **기초 알고리즘**: [협업 필터링](./fundamentals/collaborative-filtering), [콘텐츠 기반 필터링](./fundamentals/content-based), [행렬 분해](./fundamentals/matrix-factorization).
 - **딥러닝 모델**: [투타워 리트리벌](./deep-learning/two-tower-retrieval), [CTR 및 피처 교차 랭킹](./deep-learning/ctr-ranking), [시퀀셜 추천](./deep-learning/sequential-recommendation).
-- **평가 및 프로덕션**: [평가 지표](./evaluation-and-serving/evaluation-metrics), [콜드 스타트 및 리랭킹](./evaluation-and-serving/cold-start-and-reranking).
-- **실전 튜토리얼**: [엔드투엔드 구현 가이드](./practical-tutorials/end-to-end-implementation), [이커머스 추천](./practical-tutorials/ecommerce-recommendation), [숏폼 동영상 피드](./practical-tutorials/short-video-feed), [뉴스 및 소셜 피드](./practical-tutorials/news-and-social-feed).
+- **평가 및 프로덕션**: [평가 지표](./evaluation-and-serving/evaluation-metrics), [콜드 스타트 및 리랭킹](./evaluation-and-serving/cold-start-and-reranking), [피처 엔지니어링 및 샘플링](./evaluation-and-serving/feature-engineering-and-data), [온라인 서빙 및 ANN 검색](./evaluation-and-serving/serving-architecture-and-ann), [편향 및 트러블슈팅 플레이북](./evaluation-and-serving/debugging-and-biases).
+- **실전 튜토리얼**: [엔드투엔드 구현 가이드](./practical-tutorials/end-to-end-implementation), [이커머스 추천](./practical-tutorials/ecommerce-recommendation), [숏폼 동영상 피드](./practical-tutorials/short-video-feed), [뉴스 및 소셜 피드](./practical-tutorials/news-and-social-feed), [핸즈온 실습: 미니 다단계 추천 시스템](./practical-tutorials/hands-on-mini-recsys).
 - **용어집**: [추천 시스템 용어집](./glossary).
 - **참고 문헌**: [심화 학습 및 논문 색인](./references).
 

@@ -100,6 +100,10 @@ const config: Config = {
               to: '/docs/intro',
             },
             {
+              label: 'Request Walkthrough',
+              to: '/docs/request-walkthrough',
+            },
+            {
               label: 'Collaborative Filtering',
               to: '/docs/fundamentals/collaborative-filtering',
             },
@@ -142,6 +146,18 @@ const config: Config = {
               to: '/docs/evaluation-and-serving/cold-start-and-reranking',
             },
             {
+              label: 'Feature Engineering & Data',
+              to: '/docs/evaluation-and-serving/feature-engineering-and-data',
+            },
+            {
+              label: 'Online Serving & ANN',
+              to: '/docs/evaluation-and-serving/serving-architecture-and-ann',
+            },
+            {
+              label: 'Biases & Troubleshooting',
+              to: '/docs/evaluation-and-serving/debugging-and-biases',
+            },
+            {
               label: 'Glossary',
               to: '/docs/glossary',
             },
@@ -169,6 +185,10 @@ const config: Config = {
             {
               label: 'News & Social Feeds',
               to: '/docs/practical-tutorials/news-and-social-feed',
+            },
+            {
+              label: 'Hands-On Mini Recommender',
+              to: '/docs/practical-tutorials/hands-on-mini-recsys',
             },
           ],
         },

@@ -55,10 +55,11 @@ slug: /intro
 
 ## 文档导览
 
+- **端到端直观认知**：[一次推荐请求的完整生命周期](./request-walkthrough)——结合具体数值，追踪单次真实用户请求如何流经所有阶段。
 - **基础算法**：[协同过滤](./fundamentals/collaborative-filtering)、[基于内容的推荐](./fundamentals/content-based)与[矩阵分解](./fundamentals/matrix-factorization)。
 - **深度学习模型**：[双塔召回模型](./deep-learning/two-tower-retrieval)、[CTR 预估与特征交叉排序](./deep-learning/ctr-ranking)与[序列推荐模型](./deep-learning/sequential-recommendation)。
-- **评估与工程实践**：[评估指标体系](./evaluation-and-serving/evaluation-metrics)与[冷启动与重排策略](./evaluation-and-serving/cold-start-and-reranking)。
-- **实战教程**：[端到端落地实战](./practical-tutorials/end-to-end-implementation)、[电商推荐](./practical-tutorials/ecommerce-recommendation)、[短视频信息流](./practical-tutorials/short-video-feed)与[资讯与社交信息流](./practical-tutorials/news-and-social-feed)。
+- **评估与工程实践**：[评估指标体系](./evaluation-and-serving/evaluation-metrics)、[冷启动与重排策略](./evaluation-and-serving/cold-start-and-reranking)、[特征工程与样本构造](./evaluation-and-serving/feature-engineering-and-data)、[在线服务与 ANN 检索](./evaluation-and-serving/serving-architecture-and-ann)与[偏差治理与线上排查手册](./evaluation-and-serving/debugging-and-biases)。
+- **实战教程**：[端到端落地实战](./practical-tutorials/end-to-end-implementation)、[电商推荐](./practical-tutorials/ecommerce-recommendation)、[短视频信息流](./practical-tutorials/short-video-feed)、[资讯与社交信息流](./practical-tutorials/news-and-social-feed)与[动手实验：迷你多阶段推荐系统](./practical-tutorials/hands-on-mini-recsys)。
 - **术语表**：[推荐系统常用术语释义](./glossary)。
 - **参考文献**：[经典论文、教材与开源资料索引](./references)。
 

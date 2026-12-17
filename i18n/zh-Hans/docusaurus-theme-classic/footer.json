@@ -78,5 +78,25 @@
   "copyright": {
     "message": "版权所有 © 2026 推荐算法文档。",
     "description": "The footer copyright"
+  },
+  "link.item.label.Request Walkthrough": {
+    "message": "推荐请求全链路拆解",
+    "description": "The label of footer link with label=Request Walkthrough linking to /docs/request-walkthrough"
+  },
+  "link.item.label.Feature Engineering & Data": {
+    "message": "特征工程与样本数据",
+    "description": "The label of footer link with label=Feature Engineering & Data linking to /docs/evaluation-and-serving/feature-engineering-and-data"
+  },
+  "link.item.label.Online Serving & ANN": {
+    "message": "在线服务与 ANN 检索",
+    "description": "The label of footer link with label=Online Serving & ANN linking to /docs/evaluation-and-serving/serving-architecture-and-ann"
+  },
+  "link.item.label.Biases & Troubleshooting": {
+    "message": "偏差治理与线上排查",
+    "description": "The label of footer link with label=Biases & Troubleshooting linking to /docs/evaluation-and-serving/debugging-and-biases"
+  },
+  "link.item.label.Hands-On Mini Recommender": {
+    "message": "动手实验：迷你推荐系统",
+    "description": "The label of footer link with label=Hands-On Mini Recommender linking to /docs/practical-tutorials/hands-on-mini-recsys"
   }
 }

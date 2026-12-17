@@ -55,10 +55,11 @@ slug: /intro
 
 ## ドキュメント構成
 
+- **エンドツーエンドの直感**：[推薦リクエストの仕組み](./request-walkthrough) — 1件の実ユーザーリクエストが全ステージを通過する流れを具体的な数値とともに追跡します。
 - **基礎アルゴリズム**：[協調フィルタリング](./fundamentals/collaborative-filtering)、[コンテンツベースフィルタリング](./fundamentals/content-based)、[行列分解](./fundamentals/matrix-factorization)
 - **深層学習モデル**：[ツータワー候補生成](./deep-learning/two-tower-retrieval)、[CTR予測と特徴量交差ランキング](./deep-learning/ctr-ranking)、[系列推薦](./deep-learning/sequential-recommendation)
-- **評価と本番運用**：[評価指標](./evaluation-and-serving/evaluation-metrics)、[コールドスタートとリランキング](./evaluation-and-serving/cold-start-and-reranking)
-- **実践チュートリアル**：[エンドツーエンド実装](./practical-tutorials/end-to-end-implementation)、[EC推薦システム](./practical-tutorials/ecommerce-recommendation)、[ショート動画・コンテンツフィード](./practical-tutorials/short-video-feed)、[ニュース・SNSフィード](./practical-tutorials/news-and-social-feed)
+- **評価と本番運用**：[評価指標](./evaluation-and-serving/evaluation-metrics)、[コールドスタートとリランキング](./evaluation-and-serving/cold-start-and-reranking)、[特徴量エンジニアリングとサンプリング](./evaluation-and-serving/feature-engineering-and-data)、[オンラインサービングとANN検索](./evaluation-and-serving/serving-architecture-and-ann)、[バイアスとトラブルシューティング実践ガイド](./evaluation-and-serving/debugging-and-biases)
+- **実践チュートリアル**：[エンドツーエンド実装](./practical-tutorials/end-to-end-implementation)、[EC推薦システム](./practical-tutorials/ecommerce-recommendation)、[ショート動画・コンテンツフィード](./practical-tutorials/short-video-feed)、[ニュース・SNSフィード](./practical-tutorials/news-and-social-feed)、[ハンズオンラボ：ミニ多段階推薦システム](./practical-tutorials/hands-on-mini-recsys)
 - **用語集**：[推薦システム用語集](./glossary)
 - **参考文献**：[参考文献・論文インデックス](./references)
 

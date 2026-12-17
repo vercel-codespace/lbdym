@@ -55,10 +55,11 @@ Los sistemas modernos a gran escala dependen principalmente de la **retroaliment
 
 ## Hoja de Ruta de la Documentación
 
+- **Intuición End-to-End**: [Cómo Funciona una Solicitud de Recomendación](./request-walkthrough) — sigue una solicitud real de usuario a través de todas las etapas con números concretos.
 - **Fundamentos**: [Filtrado Colaborativo](./fundamentals/collaborative-filtering), [Filtrado Basado en Contenido](./fundamentals/content-based) y [Factorización de Matrices](./fundamentals/matrix-factorization).
 - **Modelos de Deep Learning**: [Recuperación de Dos Torres](./deep-learning/two-tower-retrieval), [Ranking CTR y Cruce de Características](./deep-learning/ctr-ranking) y [Recomendación Secuencial](./deep-learning/sequential-recommendation).
-- **Evaluación y Producción**: [Métricas de Evaluación](./evaluation-and-serving/evaluation-metrics) y [Arranque en Frío y Re-ranking](./evaluation-and-serving/cold-start-and-reranking).
-- **Tutoriales Prácticos**: [Implementación End-to-End](./practical-tutorials/end-to-end-implementation), [Recomendación en E-Commerce](./practical-tutorials/ecommerce-recommendation), [Feed de Video Corto](./practical-tutorials/short-video-feed) y [Feeds de Noticias y Redes Sociales](./practical-tutorials/news-and-social-feed).
+- **Evaluación y Producción**: [Métricas de Evaluación](./evaluation-and-serving/evaluation-metrics), [Arranque en Frío y Re-ranking](./evaluation-and-serving/cold-start-and-reranking), [Ingeniería de Características y Muestreo](./evaluation-and-serving/feature-engineering-and-data), [Servicio Online y Búsqueda ANN](./evaluation-and-serving/serving-architecture-and-ann) y [Guía de Sesgos y Resolución de Problemas](./evaluation-and-serving/debugging-and-biases).
+- **Tutoriales Prácticos**: [Implementación End-to-End](./practical-tutorials/end-to-end-implementation), [Recomendación en E-Commerce](./practical-tutorials/ecommerce-recommendation), [Feed de Video Corto](./practical-tutorials/short-video-feed), [Feeds de Noticias y Redes Sociales](./practical-tutorials/news-and-social-feed) y [Laboratorio Práctico: Mini Recomendador Multietapa](./practical-tutorials/hands-on-mini-recsys).
 - **Glosario**: [Glosario de Términos](./glossary).
 - **Referencias**: [Lecturas Adicionales e Índice de Artículos](./references).
 

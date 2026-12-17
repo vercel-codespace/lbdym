@@ -78,5 +78,25 @@
   "copyright": {
     "message": "Copyright © 2026 RecSys Docs.",
     "description": "The footer copyright"
+  },
+  "link.item.label.Request Walkthrough": {
+    "message": "Parcours d'une requête",
+    "description": "The label of footer link with label=Request Walkthrough linking to /docs/request-walkthrough"
+  },
+  "link.item.label.Feature Engineering & Data": {
+    "message": "Ingénierie des caractéristiques et données",
+    "description": "The label of footer link with label=Feature Engineering & Data linking to /docs/evaluation-and-serving/feature-engineering-and-data"
+  },
+  "link.item.label.Online Serving & ANN": {
+    "message": "Serving en ligne et ANN",
+    "description": "The label of footer link with label=Online Serving & ANN linking to /docs/evaluation-and-serving/serving-architecture-and-ann"
+  },
+  "link.item.label.Biases & Troubleshooting": {
+    "message": "Biais et dépannage",
+    "description": "The label of footer link with label=Biases & Troubleshooting linking to /docs/evaluation-and-serving/debugging-and-biases"
+  },
+  "link.item.label.Hands-On Mini Recommender": {
+    "message": "Atelier : mini moteur de recommandation",
+    "description": "The label of footer link with label=Hands-On Mini Recommender linking to /docs/practical-tutorials/hands-on-mini-recsys"
   }
 }

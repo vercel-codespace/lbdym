@@ -55,10 +55,11 @@ Les systèmes modernes à grande échelle s'appuient principalement sur le **ret
 
 ## Feuille de route de la documentation
 
+- **Intuition de bout en bout** : [Comment fonctionne une requête de recommandation](./request-walkthrough) — suivez une vraie requête utilisateur à travers toutes les étapes avec des chiffres concrets.
 - **Fondamentaux** : [Filtrage collaboratif](./fundamentals/collaborative-filtering), [Filtrage basé sur le contenu](./fundamentals/content-based) et [Factorisation matricielle](./fundamentals/matrix-factorization).
 - **Modèles de Deep Learning** : [Récupération Two-Tower](./deep-learning/two-tower-retrieval), [Classement CTR et croisement de caractéristiques](./deep-learning/ctr-ranking) et [Recommandation séquentielle](./deep-learning/sequential-recommendation).
-- **Évaluation et production** : [Métriques d'évaluation](./evaluation-and-serving/evaluation-metrics) et [Démarrage à froid et reclassement](./evaluation-and-serving/cold-start-and-reranking).
-- **Tutoriels pratiques** : [Implémentation de bout en bout](./practical-tutorials/end-to-end-implementation), [E-commerce](./practical-tutorials/ecommerce-recommendation), [Flux de vidéos courtes](./practical-tutorials/short-video-feed) et [Flux d'actualités et sociaux](./practical-tutorials/news-and-social-feed).
+- **Évaluation et production** : [Métriques d'évaluation](./evaluation-and-serving/evaluation-metrics), [Démarrage à froid et reclassement](./evaluation-and-serving/cold-start-and-reranking), [Ingénierie des caractéristiques et échantillonnage](./evaluation-and-serving/feature-engineering-and-data), [Serving en ligne et recherche ANN](./evaluation-and-serving/serving-architecture-and-ann) et [Biais et guide de dépannage](./evaluation-and-serving/debugging-and-biases).
+- **Tutoriels pratiques** : [Implémentation de bout en bout](./practical-tutorials/end-to-end-implementation), [E-commerce](./practical-tutorials/ecommerce-recommendation), [Flux de vidéos courtes](./practical-tutorials/short-video-feed), [Flux d'actualités et sociaux](./practical-tutorials/news-and-social-feed) et [Atelier pratique : mini système de recommandation multi-étapes](./practical-tutorials/hands-on-mini-recsys).
 - **Glossaire** : [Glossaire des termes](./glossary).
 - **Références** : [Lectures complémentaires et index d'articles](./references).
 
