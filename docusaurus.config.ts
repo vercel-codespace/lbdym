@@ -5,6 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
+  clientModules: ['./vercel-analytics.js'],
   title: 'RecSys Docs',
   tagline: 'A practical guide to modern recommendation algorithms',
   favicon: 'img/favicon.ico',
