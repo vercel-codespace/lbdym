@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "추천 알고리즘 문서",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "추천 알고리즘 문서 로고",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "문서",
+    "description": "Navbar item with label Docs"
+  }
+}

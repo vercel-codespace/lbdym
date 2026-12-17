@@ -1,0 +1,82 @@
+{
+  "link.title.Fundamentals": {
+    "message": "Fundamentos",
+    "description": "The title of the footer links column with title=Fundamentals in the footer"
+  },
+  "link.title.Deep Learning": {
+    "message": "Deep Learning",
+    "description": "The title of the footer links column with title=Deep Learning in the footer"
+  },
+  "link.title.Evaluation & Production": {
+    "message": "Evaluación y Producción",
+    "description": "The title of the footer links column with title=Evaluation & Production in the footer"
+  },
+  "link.title.Practical Tutorials": {
+    "message": "Tutoriales Prácticos",
+    "description": "The title of the footer links column with title=Practical Tutorials in the footer"
+  },
+  "link.item.label.Overview": {
+    "message": "Visión General",
+    "description": "The label of footer link with label=Overview linking to /docs/intro"
+  },
+  "link.item.label.Collaborative Filtering": {
+    "message": "Filtrado Colaborativo",
+    "description": "The label of footer link with label=Collaborative Filtering linking to /docs/fundamentals/collaborative-filtering"
+  },
+  "link.item.label.Content-Based Filtering": {
+    "message": "Filtrado Basado en Contenido",
+    "description": "The label of footer link with label=Content-Based Filtering linking to /docs/fundamentals/content-based"
+  },
+  "link.item.label.Matrix Factorization": {
+    "message": "Factorización de Matrices",
+    "description": "The label of footer link with label=Matrix Factorization linking to /docs/fundamentals/matrix-factorization"
+  },
+  "link.item.label.Two-Tower Retrieval": {
+    "message": "Recuperación de Dos Torres",
+    "description": "The label of footer link with label=Two-Tower Retrieval linking to /docs/deep-learning/two-tower-retrieval"
+  },
+  "link.item.label.CTR & Feature-Crossing Ranking": {
+    "message": "Ranking CTR y Cruce de Características",
+    "description": "The label of footer link with label=CTR & Feature-Crossing Ranking linking to /docs/deep-learning/ctr-ranking"
+  },
+  "link.item.label.Sequential Recommendation": {
+    "message": "Recomendación Secuencial",
+    "description": "The label of footer link with label=Sequential Recommendation linking to /docs/deep-learning/sequential-recommendation"
+  },
+  "link.item.label.Evaluation Metrics": {
+    "message": "Métricas de Evaluación",
+    "description": "The label of footer link with label=Evaluation Metrics linking to /docs/evaluation-and-serving/evaluation-metrics"
+  },
+  "link.item.label.Cold Start & Re-ranking": {
+    "message": "Arranque en Frío y Re-ranking",
+    "description": "The label of footer link with label=Cold Start & Re-ranking linking to /docs/evaluation-and-serving/cold-start-and-reranking"
+  },
+  "link.item.label.Glossary": {
+    "message": "Glosario",
+    "description": "The label of footer link with label=Glossary linking to /docs/glossary"
+  },
+  "link.item.label.References": {
+    "message": "Referencias",
+    "description": "The label of footer link with label=References linking to /docs/references"
+  },
+  "link.item.label.End-to-End Implementation": {
+    "message": "Implementación End-to-End",
+    "description": "The label of footer link with label=End-to-End Implementation linking to /docs/practical-tutorials/end-to-end-implementation"
+  },
+  "link.item.label.E-Commerce Recommendation": {
+    "message": "Recomendación en E-Commerce",
+    "description": "The label of footer link with label=E-Commerce Recommendation linking to /docs/practical-tutorials/ecommerce-recommendation"
+  },
+  "link.item.label.Short-Video & Content Feed": {
+    "message": "Feed de Video Corto y Contenido",
+    "description": "The label of footer link with label=Short-Video & Content Feed linking to /docs/practical-tutorials/short-video-feed"
+  },
+  "link.item.label.News & Social Feeds": {
+    "message": "Feeds de Noticias y Redes Sociales",
+    "description": "The label of footer link with label=News & Social Feeds linking to /docs/practical-tutorials/news-and-social-feed"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 RecSys Docs.",
+    "description": "The footer copyright"
+  }
+}

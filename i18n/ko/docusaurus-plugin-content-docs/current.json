@@ -1,0 +1,38 @@
+{
+  "version.label": {
+    "message": "최신 버전",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Fundamentals": {
+    "message": "기초 알고리즘",
+    "description": "The label for category 'Fundamentals' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Fundamentals.link.generated-index.description": {
+    "message": "현대 추천 시스템의 토대를 이루는 핵심 고전 알고리즘입니다.",
+    "description": "The generated-index page description for category 'Fundamentals' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Deep Learning Models": {
+    "message": "딥러닝 모델",
+    "description": "The label for category 'Deep Learning Models' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Deep Learning Models.link.generated-index.description": {
+    "message": "신경망 기반 리트리벌, 피처 교차 랭킹 및 사용자 행동 시퀀스 모델링 아키텍처입니다.",
+    "description": "The generated-index page description for category 'Deep Learning Models' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Evaluation & Production": {
+    "message": "평가 및 프로덕션",
+    "description": "The label for category 'Evaluation & Production' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Evaluation & Production.link.generated-index.description": {
+    "message": "오프라인 및 온라인 추천 품질 측정, 콜드 스타트 해결, 리스트 단위 리랭킹 전략을 다룹니다.",
+    "description": "The generated-index page description for category 'Evaluation & Production' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Practical Tutorials": {
+    "message": "실전 튜토리얼",
+    "description": "The label for category 'Practical Tutorials' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Practical Tutorials.link.generated-index.description": {
+    "message": "실제 비즈니스 시나리오에 맞춘 프로덕션 추천 시스템 구축 단계별 가이드입니다.",
+    "description": "The generated-index page description for category 'Practical Tutorials' in sidebar 'docsSidebar'"
+  }
+}

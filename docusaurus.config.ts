@@ -22,7 +22,7 @@ const config: Config = {
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh-Hans'],
+    locales: ['en', 'zh-Hans', 'ja', 'ko', 'es', 'fr'],
     localeConfigs: {
       en: {
         label: 'English',
@@ -31,6 +31,22 @@ const config: Config = {
       'zh-Hans': {
         label: '简体中文',
         htmlLang: 'zh-CN',
+      },
+      ja: {
+        label: '日本語',
+        htmlLang: 'ja-JP',
+      },
+      ko: {
+        label: '한국어',
+        htmlLang: 'ko-KR',
+      },
+      es: {
+        label: 'Español',
+        htmlLang: 'es-ES',
+      },
+      fr: {
+        label: 'Français',
+        htmlLang: 'fr-FR',
       },
     },
   },

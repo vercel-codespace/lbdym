@@ -1,0 +1,38 @@
+{
+  "version.label": {
+    "message": "最新",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Fundamentals": {
+    "message": "基礎アルゴリズム",
+    "description": "The label for category 'Fundamentals' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Fundamentals.link.generated-index.description": {
+    "message": "推薦システムの基盤を成す古典的なコアアルゴリズム。",
+    "description": "The generated-index page description for category 'Fundamentals' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Deep Learning Models": {
+    "message": "深層学習モデル",
+    "description": "The label for category 'Deep Learning Models' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Deep Learning Models.link.generated-index.description": {
+    "message": "ニューラル候補生成、特徴量交差ランキング、系列モデリングのアーキテクチャ。",
+    "description": "The generated-index page description for category 'Deep Learning Models' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Evaluation & Production": {
+    "message": "評価と本番運用",
+    "description": "The label for category 'Evaluation & Production' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Evaluation & Production.link.generated-index.description": {
+    "message": "オフライン・オンラインでの推薦品質の評価、コールドスタート対策、リスト単位のリランキング。",
+    "description": "The generated-index page description for category 'Evaluation & Production' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Practical Tutorials": {
+    "message": "実践チュートリアル",
+    "description": "The label for category 'Practical Tutorials' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Practical Tutorials.link.generated-index.description": {
+    "message": "実世界のビジネスシナリオにおける本番推薦システム構築のステップバイステップガイド。",
+    "description": "The generated-index page description for category 'Practical Tutorials' in sidebar 'docsSidebar'"
+  }
+}

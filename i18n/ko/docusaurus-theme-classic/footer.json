@@ -1,0 +1,82 @@
+{
+  "link.title.Fundamentals": {
+    "message": "기초 알고리즘",
+    "description": "The title of the footer links column with title=Fundamentals in the footer"
+  },
+  "link.title.Deep Learning": {
+    "message": "딥러닝 모델",
+    "description": "The title of the footer links column with title=Deep Learning in the footer"
+  },
+  "link.title.Evaluation & Production": {
+    "message": "평가 및 프로덕션",
+    "description": "The title of the footer links column with title=Evaluation & Production in the footer"
+  },
+  "link.title.Practical Tutorials": {
+    "message": "실전 튜토리얼",
+    "description": "The title of the footer links column with title=Practical Tutorials in the footer"
+  },
+  "link.item.label.Overview": {
+    "message": "추천 알고리즘 개요",
+    "description": "The label of footer link with label=Overview linking to /docs/intro"
+  },
+  "link.item.label.Collaborative Filtering": {
+    "message": "협업 필터링",
+    "description": "The label of footer link with label=Collaborative Filtering linking to /docs/fundamentals/collaborative-filtering"
+  },
+  "link.item.label.Content-Based Filtering": {
+    "message": "콘텐츠 기반 필터링",
+    "description": "The label of footer link with label=Content-Based Filtering linking to /docs/fundamentals/content-based"
+  },
+  "link.item.label.Matrix Factorization": {
+    "message": "행렬 분해",
+    "description": "The label of footer link with label=Matrix Factorization linking to /docs/fundamentals/matrix-factorization"
+  },
+  "link.item.label.Two-Tower Retrieval": {
+    "message": "투타워 리트리벌",
+    "description": "The label of footer link with label=Two-Tower Retrieval linking to /docs/deep-learning/two-tower-retrieval"
+  },
+  "link.item.label.CTR & Feature-Crossing Ranking": {
+    "message": "CTR 및 피처 교차 랭킹",
+    "description": "The label of footer link with label=CTR & Feature-Crossing Ranking linking to /docs/deep-learning/ctr-ranking"
+  },
+  "link.item.label.Sequential Recommendation": {
+    "message": "시퀀셜 추천",
+    "description": "The label of footer link with label=Sequential Recommendation linking to /docs/deep-learning/sequential-recommendation"
+  },
+  "link.item.label.Evaluation Metrics": {
+    "message": "평가 지표",
+    "description": "The label of footer link with label=Evaluation Metrics linking to /docs/evaluation-and-serving/evaluation-metrics"
+  },
+  "link.item.label.Cold Start & Re-ranking": {
+    "message": "콜드 스타트 및 리랭킹",
+    "description": "The label of footer link with label=Cold Start & Re-ranking linking to /docs/evaluation-and-serving/cold-start-and-reranking"
+  },
+  "link.item.label.Glossary": {
+    "message": "용어집",
+    "description": "The label of footer link with label=Glossary linking to /docs/glossary"
+  },
+  "link.item.label.References": {
+    "message": "참고 문헌",
+    "description": "The label of footer link with label=References linking to /docs/references"
+  },
+  "link.item.label.End-to-End Implementation": {
+    "message": "엔드투엔드 구현 가이드",
+    "description": "The label of footer link with label=End-to-End Implementation linking to /docs/practical-tutorials/end-to-end-implementation"
+  },
+  "link.item.label.E-Commerce Recommendation": {
+    "message": "이커머스 추천 시스템",
+    "description": "The label of footer link with label=E-Commerce Recommendation linking to /docs/practical-tutorials/ecommerce-recommendation"
+  },
+  "link.item.label.Short-Video & Content Feed": {
+    "message": "숏폼 동영상 및 콘텐츠 피드",
+    "description": "The label of footer link with label=Short-Video & Content Feed linking to /docs/practical-tutorials/short-video-feed"
+  },
+  "link.item.label.News & Social Feeds": {
+    "message": "뉴스 및 소셜 피드",
+    "description": "The label of footer link with label=News & Social Feeds linking to /docs/practical-tutorials/news-and-social-feed"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 추천 알고리즘 문서.",
+    "description": "The footer copyright"
+  }
+}
