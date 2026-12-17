@@ -1,0 +1,30 @@
+{
+  "version.label": {
+    "message": "当前版本",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Fundamentals": {
+    "message": "基础算法",
+    "description": "The label for category 'Fundamentals' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Fundamentals.link.generated-index.description": {
+    "message": "构成现代推荐系统基石的经典核心算法。",
+    "description": "The generated-index page description for category 'Fundamentals' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Deep Learning Models": {
+    "message": "深度学习模型",
+    "description": "The label for category 'Deep Learning Models' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Deep Learning Models.link.generated-index.description": {
+    "message": "神经召回、特征交叉排序与用户行为序列建模架构。",
+    "description": "The generated-index page description for category 'Deep Learning Models' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Evaluation & Production": {
+    "message": "评估与工程实践",
+    "description": "The label for category 'Evaluation & Production' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Evaluation & Production.link.generated-index.description": {
+    "message": "离线与在线评估指标、冷启动解法以及列表级重排策略。",
+    "description": "The generated-index page description for category 'Evaluation & Production' in sidebar 'docsSidebar'"
+  }
+}

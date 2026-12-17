@@ -1,0 +1,54 @@
+{
+  "link.title.Fundamentals": {
+    "message": "基础算法",
+    "description": "The title of the footer links column with title=Fundamentals in the footer"
+  },
+  "link.title.Deep Learning": {
+    "message": "深度学习模型",
+    "description": "The title of the footer links column with title=Deep Learning in the footer"
+  },
+  "link.title.Evaluation & Production": {
+    "message": "评估与工程实践",
+    "description": "The title of the footer links column with title=Evaluation & Production in the footer"
+  },
+  "link.item.label.Overview": {
+    "message": "推荐算法概述",
+    "description": "The label of footer link with label=Overview linking to /docs/intro"
+  },
+  "link.item.label.Collaborative Filtering": {
+    "message": "协同过滤",
+    "description": "The label of footer link with label=Collaborative Filtering linking to /docs/fundamentals/collaborative-filtering"
+  },
+  "link.item.label.Content-Based Filtering": {
+    "message": "基于内容的推荐",
+    "description": "The label of footer link with label=Content-Based Filtering linking to /docs/fundamentals/content-based"
+  },
+  "link.item.label.Matrix Factorization": {
+    "message": "矩阵分解",
+    "description": "The label of footer link with label=Matrix Factorization linking to /docs/fundamentals/matrix-factorization"
+  },
+  "link.item.label.Two-Tower Retrieval": {
+    "message": "双塔召回模型",
+    "description": "The label of footer link with label=Two-Tower Retrieval linking to /docs/deep-learning/two-tower-retrieval"
+  },
+  "link.item.label.CTR & Feature-Crossing Ranking": {
+    "message": "CTR 预估与特征交叉排序",
+    "description": "The label of footer link with label=CTR & Feature-Crossing Ranking linking to /docs/deep-learning/ctr-ranking"
+  },
+  "link.item.label.Sequential Recommendation": {
+    "message": "序列推荐模型",
+    "description": "The label of footer link with label=Sequential Recommendation linking to /docs/deep-learning/sequential-recommendation"
+  },
+  "link.item.label.Evaluation Metrics": {
+    "message": "评估指标体系",
+    "description": "The label of footer link with label=Evaluation Metrics linking to /docs/evaluation-and-serving/evaluation-metrics"
+  },
+  "link.item.label.Cold Start & Re-ranking": {
+    "message": "冷启动与重排策略",
+    "description": "The label of footer link with label=Cold Start & Re-ranking linking to /docs/evaluation-and-serving/cold-start-and-reranking"
+  },
+  "copyright": {
+    "message": "版权所有 © 2026 推荐算法文档。",
+    "description": "The footer copyright"
+  }
+}
