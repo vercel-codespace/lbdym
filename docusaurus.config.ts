@@ -8,7 +8,7 @@ const config: Config = {
   clientModules: ['./vercel-analytics.js'],
   title: 'RecSys Docs',
   tagline: 'A practical guide to modern recommendation algorithms',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/logo.svg',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
