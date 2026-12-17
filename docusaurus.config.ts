@@ -49,6 +49,16 @@ const config: Config = {
     ],
   ],
 
+  plugins: [
+    [
+      'vercel-analytics',
+      {
+        debug: false,
+        mode: 'auto',
+      },
+    ],
+  ],
+
   themeConfig: {
     colorMode: {
       respectPrefersColorScheme: true,
