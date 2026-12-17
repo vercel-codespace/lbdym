@@ -58,6 +58,7 @@ slug: /intro
 - **基础算法**：[协同过滤](./fundamentals/collaborative-filtering)、[基于内容的推荐](./fundamentals/content-based)与[矩阵分解](./fundamentals/matrix-factorization)。
 - **深度学习模型**：[双塔召回模型](./deep-learning/two-tower-retrieval)、[CTR 预估与特征交叉排序](./deep-learning/ctr-ranking)与[序列推荐模型](./deep-learning/sequential-recommendation)。
 - **评估与工程实践**：[评估指标体系](./evaluation-and-serving/evaluation-metrics)与[冷启动与重排策略](./evaluation-and-serving/cold-start-and-reranking)。
+- **实战教程**：[端到端落地实战](./practical-tutorials/end-to-end-implementation)、[电商推荐](./practical-tutorials/ecommerce-recommendation)、[短视频信息流](./practical-tutorials/short-video-feed)与[资讯与社交信息流](./practical-tutorials/news-and-social-feed)。
 - **参考文献**：[经典论文、教材与开源资料索引](./references)。
 
 ## 参考文献

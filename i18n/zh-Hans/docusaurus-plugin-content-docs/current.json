@@ -26,5 +26,13 @@
   "sidebar.docsSidebar.category.Evaluation & Production.link.generated-index.description": {
     "message": "离线与在线评估指标、冷启动解法以及列表级重排策略。",
     "description": "The generated-index page description for category 'Evaluation & Production' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Practical Tutorials": {
+    "message": "实战教程",
+    "description": "The label for category 'Practical Tutorials' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Practical Tutorials.link.generated-index.description": {
+    "message": "面向真实业务场景的推荐系统端到端落地指南。",
+    "description": "The generated-index page description for category 'Practical Tutorials' in sidebar 'docsSidebar'"
   }
 }

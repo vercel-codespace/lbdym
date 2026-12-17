@@ -11,6 +11,10 @@
     "message": "评估与工程实践",
     "description": "The title of the footer links column with title=Evaluation & Production in the footer"
   },
+  "link.title.Practical Tutorials": {
+    "message": "实战教程",
+    "description": "The title of the footer links column with title=Practical Tutorials in the footer"
+  },
   "link.item.label.Overview": {
     "message": "推荐算法概述",
     "description": "The label of footer link with label=Overview linking to /docs/intro"
@@ -50,6 +54,22 @@
   "link.item.label.References": {
     "message": "参考文献",
     "description": "The label of footer link with label=References linking to /docs/references"
+  },
+  "link.item.label.End-to-End Implementation": {
+    "message": "端到端落地实战",
+    "description": "The label of footer link with label=End-to-End Implementation linking to /docs/practical-tutorials/end-to-end-implementation"
+  },
+  "link.item.label.E-Commerce Recommendation": {
+    "message": "电商推荐实战",
+    "description": "The label of footer link with label=E-Commerce Recommendation linking to /docs/practical-tutorials/ecommerce-recommendation"
+  },
+  "link.item.label.Short-Video & Content Feed": {
+    "message": "短视频与内容信息流",
+    "description": "The label of footer link with label=Short-Video & Content Feed linking to /docs/practical-tutorials/short-video-feed"
+  },
+  "link.item.label.News & Social Feeds": {
+    "message": "资讯与社交信息流",
+    "description": "The label of footer link with label=News & Social Feeds linking to /docs/practical-tutorials/news-and-social-feed"
   },
   "copyright": {
     "message": "版权所有 © 2026 推荐算法文档。",

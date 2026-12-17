@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 ---
 
 # References
@@ -20,6 +20,8 @@ A curated index of foundational papers, textbooks, benchmark datasets, and open-
 
 - Covington, P., Adams, J., & Sargin, E. (2016). [Deep Neural Networks for YouTube Recommendations](https://doi.org/10.1145/2959100.2959190). *ACM RecSys 2016*.
 - Yi, X., Yang, J., Hong, L., et al. (2019). [Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations](https://doi.org/10.1145/3298689.3346996). *ACM RecSys 2019*.
+- Li, C., Liu, Z., Wu, M., et al. (2019). [Multi-Interest Network with Dynamic Routing for Recommendation at Tmall (MIND)](https://arxiv.org/abs/1904.08030). *CIKM 2019*.
+- Wu, C., Wu, F., An, M., et al. (2019). [NPA: Neural News Recommendation with Personalized Attention](https://arxiv.org/abs/1907.05559). *KDD 2019*.
 - Malkov, Y. A., & Yashunin, D. A. (2018). [Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs (HNSW)](https://arxiv.org/abs/1603.09320). *IEEE TPAMI*.
 - Johnson, J., Douze, M., & Jégou, H. (2019). [Billion-Scale Similarity Search with GPUs (FAISS)](https://arxiv.org/abs/1702.08734). *IEEE Transactions on Big Data*.
 
@@ -31,7 +33,10 @@ A curated index of foundational papers, textbooks, benchmark datasets, and open-
 - Wang, R., Fu, B., Fu, G., & Wang, M. (2017). [Deep & Cross Network for Ad Click Predictions (DCN)](https://arxiv.org/abs/1708.05123). *ADKDD 2017*.
 - Wang, R., Shivanna, R., Cheng, D. Z., et al. (2021). [DCN V2: Improved Deep & Cross Network and Practical Lessons for Web-scale Learning to Rank Systems](https://arxiv.org/abs/2008.13535). *WWW 2021*.
 - Ma, J., Zhao, Z., Yi, X., et al. (2018). [Modeling Task Relationships in Multi-task Learning with Multi-gate Mixture-of-Experts (MMoE)](https://doi.org/10.1145/3219819.3220007). *KDD 2018*.
+- Ma, X., Zhao, L., Huang, G., et al. (2018). [Entire Space Multi-Task Model: An Effective Approach for Estimating Post-Click Conversion Rate (ESMM)](https://arxiv.org/abs/1804.07931). *ACM SIGIR 2018*.
+- Zhao, Z., Hong, L., Wei, L., et al. (2019). [Recommending What Video to Watch Next: A Multitask Ranking System](https://doi.org/10.1145/3298689.3346997). *ACM RecSys 2019*.
 - Tang, H., Liu, J., Zhao, M., & Gong, X. (2020). [Progressive Layered Extraction (PLE): A Novel Multi-Task Learning (MTL) Model for Personalized Recommendations](https://doi.org/10.1145/3383313.3412236). *ACM RecSys 2020*.
+- Zhan, R., Pei, C., Su, Q., et al. (2022). [Deconfounding Duration Bias in Watch-time Prediction for Video Recommendation (D2Q)](https://doi.org/10.1145/3534678.3539092). *KDD 2022*.
 
 ### Sequential Recommendation
 

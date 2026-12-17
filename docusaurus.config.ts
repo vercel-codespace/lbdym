@@ -130,6 +130,27 @@ const config: Config = {
             },
           ],
         },
+        {
+          title: 'Practical Tutorials',
+          items: [
+            {
+              label: 'End-to-End Implementation',
+              to: '/docs/practical-tutorials/end-to-end-implementation',
+            },
+            {
+              label: 'E-Commerce Recommendation',
+              to: '/docs/practical-tutorials/ecommerce-recommendation',
+            },
+            {
+              label: 'Short-Video & Content Feed',
+              to: '/docs/practical-tutorials/short-video-feed',
+            },
+            {
+              label: 'News & Social Feeds',
+              to: '/docs/practical-tutorials/news-and-social-feed',
+            },
+          ],
+        },
       ],
       copyright: `Copyright © ${new Date().getFullYear()} RecSys Docs.`,
     },

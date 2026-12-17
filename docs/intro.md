@@ -58,6 +58,7 @@ Modern large-scale systems rely primarily on **implicit feedback**, often combin
 - **Fundamentals**: [Collaborative Filtering](./fundamentals/collaborative-filtering), [Content-Based Filtering](./fundamentals/content-based), and [Matrix Factorization](./fundamentals/matrix-factorization).
 - **Deep Learning Models**: [Two-Tower Retrieval](./deep-learning/two-tower-retrieval), [CTR & Feature-Crossing Ranking](./deep-learning/ctr-ranking), and [Sequential Recommendation](./deep-learning/sequential-recommendation).
 - **Evaluation & Production**: [Evaluation Metrics](./evaluation-and-serving/evaluation-metrics) and [Cold Start & Re-ranking](./evaluation-and-serving/cold-start-and-reranking).
+- **Practical Tutorials**: [End-to-End Implementation](./practical-tutorials/end-to-end-implementation), [E-Commerce](./practical-tutorials/ecommerce-recommendation), [Short-Video Feed](./practical-tutorials/short-video-feed), and [News & Social Feeds](./practical-tutorials/news-and-social-feed).
 - **References**: [Further Reading & Paper Index](./references).
 
 ## References
