@@ -14,6 +14,7 @@
   --ifm-color-primary-lighter: #359962;
   --ifm-color-primary-lightest: #3cad6e;
   --ifm-code-font-size: 95%;
+  --ifm-menu-link-padding-vertical: 0.45rem;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
@@ -27,4 +28,26 @@
   --ifm-color-primary-lighter: #32d8b4;
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Give sidebar menu items comfortable vertical spacing and prevent
+   descenders (g, p, y, q, j) from being clipped by Docusaurus's default
+   tight line-height + overflow:hidden line-clamp on sidebar labels. */
+.theme-doc-sidebar-menu .menu__link {
+  line-height: 1.45;
+  overflow: visible;
+}
+
+.theme-doc-sidebar-menu .menu__list-item:not(:first-child),
+.theme-doc-sidebar-menu .menu__list .menu__list {
+  margin-top: 0.3rem;
+}
+
+.theme-doc-sidebar-menu .menu__link > span {
+  display: block;
+  overflow: visible;
+  line-clamp: unset;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+  overflow-wrap: break-word;
 }
