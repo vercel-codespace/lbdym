@@ -88,3 +88,9 @@ def sgd_step(
 
 - **Pros**: Handles sparsity far better than neighborhood CF; produces compact embeddings ready for fast nearest-neighbor retrieval.
 - **Cons**: Pure MF cannot naturally incorporate rich side features (context, time of day, user demographics, item text). **Factorization Machines (FM)** and **Two-Tower neural models** extend MF to support arbitrary side features.
+
+## References
+
+- Koren, Y., Bell, R., & Volinsky, C. (2009). [Matrix Factorization Techniques for Recommender Systems](https://doi.org/10.1109/MC.2009.263). *IEEE Computer*, 42(8), 30–37.
+- Hu, Y., Koren, Y., & Volinsky, C. (2008). [Collaborative Filtering for Implicit Feedback Datasets](https://doi.org/10.1109/ICDM.2008.22). *IEEE ICDM 2008*.
+- Rendle, S., Freudenthaler, C., Gantner, Z., & Schmidt-Thieme, L. (2009). [BPR: Bayesian Personalized Ranking from Implicit Feedback](https://arxiv.org/abs/1205.2618). *UAI 2009*.

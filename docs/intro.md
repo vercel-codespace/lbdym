@@ -58,3 +58,10 @@ Modern large-scale systems rely primarily on **implicit feedback**, often combin
 - **Fundamentals**: [Collaborative Filtering](./fundamentals/collaborative-filtering), [Content-Based Filtering](./fundamentals/content-based), and [Matrix Factorization](./fundamentals/matrix-factorization).
 - **Deep Learning Models**: [Two-Tower Retrieval](./deep-learning/two-tower-retrieval), [CTR & Feature-Crossing Ranking](./deep-learning/ctr-ranking), and [Sequential Recommendation](./deep-learning/sequential-recommendation).
 - **Evaluation & Production**: [Evaluation Metrics](./evaluation-and-serving/evaluation-metrics) and [Cold Start & Re-ranking](./evaluation-and-serving/cold-start-and-reranking).
+- **References**: [Further Reading & Paper Index](./references).
+
+## References
+
+- Ricci, F., Rokach, L., & Shapira, B. (Eds.). *Recommender Systems Handbook*. Springer.
+- Aggarwal, C. C. (2016). *Recommender Systems: The Textbook*. Springer.
+- Covington, P., Adams, J., & Sargin, E. (2016). [Deep Neural Networks for YouTube Recommendations](https://doi.org/10.1145/2959100.2959190). *ACM RecSys 2016*.

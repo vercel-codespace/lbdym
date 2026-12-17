@@ -57,3 +57,9 @@ In addition to algorithmic diversity, production re-rankers enforce deterministi
 - **Deduplication & Seen-Item Filtering**: Remove items the user already viewed, purchased, or dismissed (often using Bloom filters or Redis sets).
 - **Scatter / Pacing Rules**: Limit consecutive items from the same author, brand, or category (e.g., "at most 1 item per creator within any window of 5 slots").
 - **Slot Blending**: Merge organic recommendations with sponsored items, editorial picks, or fresh cold-start items at controlled positions.
+
+## References
+
+- Li, L., Chu, W., Langford, J., & Schapire, R. E. (2010). [A Contextual-Bandit Approach to Personalized News Article Recommendation](https://arxiv.org/abs/1003.0146). *WWW 2010*.
+- Carbonell, J., & Goldstein, J. (1998). [The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries](https://doi.org/10.1145/290941.291025). *ACM SIGIR 1998*.
+- Chen, L., Zhang, G., & Zhou, E. (2018). [Fast Greedy MAP Inference for Determinantal Point Process to Improve Recommendation Diversity](https://arxiv.org/abs/1709.05135). *NeurIPS 2018*.

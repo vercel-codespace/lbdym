@@ -66,3 +66,9 @@ Offline metrics suffer from **exposure bias** (you only observe feedback on item
 - **Short-term engagement**: CTR, Conversion Rate (CVR), Average Dwell Time, Completion Rate.
 - **Long-term health**: Daily/Weekly Active Users (DAU/WAU), User Retention, Revenue per User (ARPU), Unsubscribe / Hide rates.
 - **System guardrails**: P99 latency, error rate, and compute cost per thousand requests (QPS budget).
+
+## References
+
+- Järvelin, K., & Kekäläinen, J. (2002). [Cumulated Gain-Based Evaluation of IR Techniques](https://doi.org/10.1145/582415.582418). *ACM TOIS*, 20(4), 422–446.
+- Herlocker, J. L., Konstan, J. A., Terveen, L. G., & Riedl, J. T. (2004). [Evaluating Collaborative Filtering Recommender Systems](https://doi.org/10.1145/963770.963772). *ACM TOIS*, 22(1), 5–53.
+- Kohavi, R., Tang, D., & Xu, Y. (2020). *Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing*. Cambridge University Press.

@@ -41,3 +41,11 @@ In high-frequency feeds (short video, e-commerce), users accumulate thousands of
 - **Position & Time-Delta Encodings**: Include both relative position and time elapsed (`log(t_now - t_j)`) so the model distinguishes an action 2 minutes ago from one 2 weeks ago.
 - **Behavior Type Embeddings**: Distinguish clicks, purchases, skips, and negative feedback within the same sequence.
 - **Feature Leakage Prevention**: Always construct training sequences strictly from interactions that occurred **before** the target event timestamp.
+
+## References
+
+- Zhou, G., Zhu, X., Song, C., et al. (2018). [Deep Interest Network for Click-Through Rate Prediction (DIN)](https://arxiv.org/abs/1706.06978). *KDD 2018*.
+- Zhou, G., Mou, N., Fan, Y., et al. (2019). [Deep Interest Evolution Network for Click-Through Rate Prediction (DIEN)](https://arxiv.org/abs/1809.03672). *AAAI 2019*.
+- Kang, W.-C., & McAuley, J. (2018). [Self-Attentive Sequential Recommendation (SASRec)](https://arxiv.org/abs/1808.09781). *IEEE ICDM 2018*.
+- Sun, F., Liu, J., Wu, J., et al. (2019). [BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer](https://arxiv.org/abs/1904.06690). *CIKM 2019*.
+- Pi, Q., Zhou, G., Zhang, Y., et al. (2020). [Search-based User Interest Modeling with Lifelong Sequential Behavior Data for Click-Through Rate Prediction (SIM)](https://arxiv.org/abs/2006.05639). *CIKM 2020*.

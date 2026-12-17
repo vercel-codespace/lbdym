@@ -51,3 +51,8 @@ In practice, pure content-based filtering creates a "filter bubble", while pure 
 - **Multi-channel retrieval**: Run content-based recall and collaborative recall in parallel, then merge candidates before ranking.
 - **Feature fusion**: Feed content embeddings alongside collaborative ID embeddings into a unified deep ranking model (such as Wide & Deep or DeepFM).
 - **Fallback / Switching**: Use content-based recommendations for cold items or users with few interactions, gradually shifting weight toward collaborative signals as interaction volume grows.
+
+## References
+
+- Pazzani, M. J., & Billsus, D. (2007). [Content-Based Recommendation Systems](https://doi.org/10.1007/978-3-540-72079-9_10). In *The Adaptive Web*, Springer.
+- Lops, P., de Gemmis, M., & Semeraro, G. (2011). [Content-based Recommender Systems: State of the Art and Trends](https://doi.org/10.1007/978-0-387-85820-3_3). In *Recommender Systems Handbook*, Springer.

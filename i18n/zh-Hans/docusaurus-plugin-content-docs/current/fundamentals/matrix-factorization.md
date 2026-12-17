@@ -88,3 +88,9 @@ def sgd_step(
 
 - **优势**：应对稀疏数据的能力显著优于邻域 CF；产出的紧凑向量可直接接入近邻检索系统用于线上召回。
 - **局限**：纯矩阵分解难以自然融入丰富的侧边特征（上下文、时间、用户画像、物品文本）。**因子分解机（FM）**与**双塔神经网络**正是在矩阵分解思想上扩展出了对任意特征的支持。
+
+## 参考文献
+
+- Koren, Y., Bell, R., & Volinsky, C. (2009). [Matrix Factorization Techniques for Recommender Systems](https://doi.org/10.1109/MC.2009.263). *IEEE Computer*, 42(8), 30–37.
+- Hu, Y., Koren, Y., & Volinsky, C. (2008). [Collaborative Filtering for Implicit Feedback Datasets](https://doi.org/10.1109/ICDM.2008.22). *IEEE ICDM 2008*.
+- Rendle, S., Freudenthaler, C., Gantner, Z., & Schmidt-Thieme, L. (2009). [BPR: Bayesian Personalized Ranking from Implicit Feedback](https://arxiv.org/abs/1205.2618). *UAI 2009*.

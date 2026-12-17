@@ -47,6 +47,10 @@
     "message": "冷启动与重排策略",
     "description": "The label of footer link with label=Cold Start & Re-ranking linking to /docs/evaluation-and-serving/cold-start-and-reranking"
   },
+  "link.item.label.References": {
+    "message": "参考文献",
+    "description": "The label of footer link with label=References linking to /docs/references"
+  },
   "copyright": {
     "message": "版权所有 © 2026 推荐算法文档。",
     "description": "The footer copyright"

@@ -83,3 +83,8 @@ def build_item_similarity(user_histories: dict[str, set[str]]) -> dict[str, dict
 - **Data Sparsity**: Real interaction matrices are often >99.9% empty, making direct overlaps rare for long-tail items.
 - **Cold Start**: New users or new items with zero interactions cannot be matched through pure CF.
 - **Scalability**: Computing exact all-pairs similarity is expensive; production systems use inverted indices, sampling, or embedding-based retrieval.
+
+## References
+
+- Sarwar, B., Karypis, G., Konstan, J., & Riedl, J. (2001). [Item-Based Collaborative Filtering Recommendation Algorithms](https://doi.org/10.1145/371920.372071). *WWW 2001*.
+- Linden, G., Smith, B., & York, J. (2003). [Amazon.com Recommendations: Item-to-Item Collaborative Filtering](https://doi.org/10.1109/MIC.2003.1167344). *IEEE Internet Computing*, 7(1), 76–80.

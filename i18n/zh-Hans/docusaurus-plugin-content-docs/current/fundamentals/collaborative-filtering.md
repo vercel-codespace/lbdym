@@ -83,3 +83,8 @@ def build_item_similarity(user_histories: dict[str, set[str]]) -> dict[str, dict
 - **数据稀疏性**：真实场景的交互矩阵稀疏度常超过 99.9%，长尾物品很难产生直接共现。
 - **冷启动问题**：零交互的新用户或新物品无法通过纯协同过滤建立匹配。
 - **可扩展性**：精确全量两两计算开销巨大，生产环境通常结合倒排索引、采样或向量检索技术。
+
+## 参考文献
+
+- Sarwar, B., Karypis, G., Konstan, J., & Riedl, J. (2001). [Item-Based Collaborative Filtering Recommendation Algorithms](https://doi.org/10.1145/371920.372071). *WWW 2001*.
+- Linden, G., Smith, B., & York, J. (2003). [Amazon.com Recommendations: Item-to-Item Collaborative Filtering](https://doi.org/10.1109/MIC.2003.1167344). *IEEE Internet Computing*, 7(1), 76–80.

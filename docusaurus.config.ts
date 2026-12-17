@@ -124,6 +124,10 @@ const config: Config = {
               label: 'Cold Start & Re-ranking',
               to: '/docs/evaluation-and-serving/cold-start-and-reranking',
             },
+            {
+              label: 'References',
+              to: '/docs/references',
+            },
           ],
         },
       ],

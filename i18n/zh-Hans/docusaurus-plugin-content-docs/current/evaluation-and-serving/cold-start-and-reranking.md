@@ -57,3 +57,9 @@ next_item = argmax_{i ∈ R \ S} [ λ · rel(u, i) - (1 - λ) · max_{j ∈ S} s
 - **去重与已读过滤**：剔除用户已看过、买过或明确屏蔽的物品（常使用布隆过滤器或 Redis 集合实现）。
 - **打散与频控（Scatter / Pacing）**：限制同一作者、品牌或类目连续出现（例如“任意连续 5 个槽位中同一创作者最多出现 1 次”）。
 - **多源混排（Slot Blending）**：在受控坑位上有机融合自然推荐、商业广告、运营精选与冷启动探索物品。
+
+## 参考文献
+
+- Li, L., Chu, W., Langford, J., & Schapire, R. E. (2010). [A Contextual-Bandit Approach to Personalized News Article Recommendation](https://arxiv.org/abs/1003.0146). *WWW 2010*.
+- Carbonell, J., & Goldstein, J. (1998). [The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries](https://doi.org/10.1145/290941.291025). *ACM SIGIR 1998*.
+- Chen, L., Zhang, G., & Zhou, E. (2018). [Fast Greedy MAP Inference for Determinantal Point Process to Improve Recommendation Diversity](https://arxiv.org/abs/1709.05135). *NeurIPS 2018*.

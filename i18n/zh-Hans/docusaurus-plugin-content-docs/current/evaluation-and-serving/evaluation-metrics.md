@@ -66,3 +66,9 @@ MRR = (1 / |U|) · Σ_u (1 / rank_first_relevant(u))
 - **短期互动指标**：CTR、转化率（CVR）、人均停留时长、完播率。
 - **长期健康指标**：DAU/WAU、次日/七日留存、人均收益（ARPU）、点踩/屏蔽率。
 - **系统工程护栏**：P99 响应延迟、报错率以及单千次请求算力成本（QPS 预算）。
+
+## 参考文献
+
+- Järvelin, K., & Kekäläinen, J. (2002). [Cumulated Gain-Based Evaluation of IR Techniques](https://doi.org/10.1145/582415.582418). *ACM TOIS*, 20(4), 422–446.
+- Herlocker, J. L., Konstan, J. A., Terveen, L. G., & Riedl, J. T. (2004). [Evaluating Collaborative Filtering Recommender Systems](https://doi.org/10.1145/963770.963772). *ACM TOIS*, 22(1), 5–53.
+- Kohavi, R., Tang, D., & Xu, Y. (2020). *Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing*. Cambridge University Press.

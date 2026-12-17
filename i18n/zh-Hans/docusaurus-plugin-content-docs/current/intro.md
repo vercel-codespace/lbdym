@@ -58,3 +58,10 @@ slug: /intro
 - **基础算法**：[协同过滤](./fundamentals/collaborative-filtering)、[基于内容的推荐](./fundamentals/content-based)与[矩阵分解](./fundamentals/matrix-factorization)。
 - **深度学习模型**：[双塔召回模型](./deep-learning/two-tower-retrieval)、[CTR 预估与特征交叉排序](./deep-learning/ctr-ranking)与[序列推荐模型](./deep-learning/sequential-recommendation)。
 - **评估与工程实践**：[评估指标体系](./evaluation-and-serving/evaluation-metrics)与[冷启动与重排策略](./evaluation-and-serving/cold-start-and-reranking)。
+- **参考文献**：[经典论文、教材与开源资料索引](./references)。
+
+## 参考文献
+
+- Ricci, F., Rokach, L., & Shapira, B. (Eds.). *Recommender Systems Handbook*. Springer.
+- Aggarwal, C. C. (2016). *Recommender Systems: The Textbook*. Springer.
+- Covington, P., Adams, J., & Sargin, E. (2016). [Deep Neural Networks for YouTube Recommendations](https://doi.org/10.1145/2959100.2959190). *ACM RecSys 2016*.

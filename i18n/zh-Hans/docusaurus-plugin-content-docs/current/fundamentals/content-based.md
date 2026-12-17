@@ -51,3 +51,8 @@ p_u = Σ_{i ∈ H(u)} w(u, i) · decay(t_now - t_i) · x_i
 - **多路召回融合**：并行执行内容召回与协同召回，合并候选集后统一进入排序。
 - **特征级融合**：将多模态内容向量与协同 ID Embedding 一起输入深度排序模型（如 Wide & Deep、DeepFM）。
 - **动态切换 / 兜底**：对冷启动物品或低活跃用户优先依赖内容信号，随着交互数据积累逐步提升协同信号的权重。
+
+## 参考文献
+
+- Pazzani, M. J., & Billsus, D. (2007). [Content-Based Recommendation Systems](https://doi.org/10.1007/978-3-540-72079-9_10). In *The Adaptive Web*, Springer.
+- Lops, P., de Gemmis, M., & Semeraro, G. (2011). [Content-based Recommender Systems: State of the Art and Trends](https://doi.org/10.1007/978-0-387-85820-3_3). In *Recommender Systems Handbook*, Springer.
