@@ -1,0 +1,8 @@
+{
+  "label": "Deep Learning Models",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Neural retrieval, feature-crossing ranking, and sequential modeling architectures."
+  }
+}

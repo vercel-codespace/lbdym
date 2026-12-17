@@ -1,55 +1,56 @@
 import type {ReactNode} from 'react';
 import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
 type FeatureItem = {
   title: string;
-  Svg: React.ComponentType<React.ComponentProps<'svg'>>;
+  to: string;
   description: ReactNode;
 };
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'Easy to Use',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
+    title: 'Classical Foundations',
+    to: '/docs/fundamentals/collaborative-filtering',
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Understand Collaborative Filtering, Content-Based methods, and Matrix
+        Factorization (SVD, ALS, BPR) with clear math and practical trade-offs.
       </>
     ),
   },
   {
-    title: 'Focus on What Matters',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
+    title: 'Deep Retrieval & Ranking',
+    to: '/docs/deep-learning/two-tower-retrieval',
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        Explore Two-Tower ANN retrieval, feature-crossing CTR models (FM,
+        DeepFM, DCN), and sequential attention architectures like DIN and
+        SASRec.
       </>
     ),
   },
   {
-    title: 'Powered by React',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
+    title: 'Evaluation & Production',
+    to: '/docs/evaluation-and-serving/evaluation-metrics',
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        Measure performance with Recall@K, NDCG, GAUC, and online A/B tests,
+        and tackle cold start and listwise diversity re-ranking (MMR, DPP).
       </>
     ),
   },
 ];
 
-function Feature({title, Svg, description}: FeatureItem) {
+function Feature({title, to, description}: FeatureItem) {
   return (
     <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
+      <div className="padding-horiz--md padding-vert--md">
+        <Heading as="h3">
+          <Link to={to}>{title}</Link>
+        </Heading>
         <p>{description}</p>
       </div>
     </div>
