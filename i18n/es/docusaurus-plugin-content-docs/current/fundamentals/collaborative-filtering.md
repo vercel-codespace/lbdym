@@ -4,18 +4,31 @@ sidebar_position: 1
 
 # Filtrado Colaborativo
 
-El **Filtrado Colaborativo (CF)** realiza predicciones basándose únicamente en las interacciones históricas entre usuarios e ítems, sin requerir metadatos explícitos de los ítems. La suposición fundamental es que los usuarios que coincidieron en el pasado volverán a coincidir en el futuro, y que los ítems con los que interactúan usuarios similares están relacionados entre sí.
+¿Por qué recomendar un gel energético a alguien que hizo clic en unas zapatillas? El **filtrado colaborativo (CF)** busca patrones en el comportamiento de las personas. Veamos cuatro productos del [ejemplo de Alice](../first-recommendations). Un `1` indica un clic y un guion indica que no se registró ninguno. Quizá Alice nunca vio el gel.
 
-## Métodos Basados en Vecindario
+| Persona | Zapatillas Pro | Calcetines de trail | Gel energético | Reloj GPS |
+| --- | --- | --- | --- | --- |
+| Alice | 1 | 1 | – | – |
+| Bob | 1 | – | 1 | – |
+| Carol | 1 | 1 | 1 | 1 |
 
-Los métodos basados en vecindario calculan similitudes directamente a partir de la matriz de interacciones usuario–ítem `R`, donde `R[u, i]` representa la retroalimentación del usuario `u` sobre el ítem `i`.
+- **Compara filas para encontrar personas con gustos parecidos (UserCF).** Carol hizo clic en los dos productos que consultó Alice. ¿En qué más hizo clic? Tanto el gel como el reloj son candidatos para Alice.
+- **Compara columnas para encontrar productos relacionados (ItemCF).** De las tres personas que hicieron clic en las zapatillas Pro, dos también hicieron clic en el gel y solo una en el reloj. Según este recuento, el gel tiene una relación más estrecha con las zapatillas.
+
+Así se descubren relaciones entre categorías. ¿Y si nadie ha hecho clic en unas zapatillas nuevas? El [filtrado basado en contenido](./content-based) puede utilizar la descripción del producto.
+
+## Cómo se calculan las puntuaciones (opcional)
+
+La tabla es una **matriz de interacciones** `R`. En las fórmulas, `R[u, i]` vale 1 si se registró un clic y 0 en caso contrario. `sim` mide el parecido y `Σ` indica una suma.
 
 ### Filtrado Colaborativo Basado en Usuarios (UserCF)
 
-UserCF busca usuarios cuyos historiales de interacción se parecen al del usuario objetivo `u`, y luego recomienda ítems que gustaron a esos vecinos y que `u` aún no ha visto.
+Por cada vecino de `u` en el grupo `N(u)` que hizo clic en el producto `i`, suma su similitud con `u`.
+
+Cuenta los productos que cada vecino tiene en común con Alice. Bob aporta 1 punto y Carol aporta 2 al gel, que suma `1 + 2 = 3`. Solo Carol aporta puntos al reloj, que obtiene `2`.
 
 ```text
-score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]  /  Σ_{v ∈ N(u)} |sim(u, v)|
+score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]
 ```
 
 - **Fortalezas**: Descubre ítems serendípicos y socialmente alineados (muy adecuado para feeds de noticias o redes sociales).
@@ -23,13 +36,13 @@ score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]  /  Σ_{v ∈ N(u)} |sim(u, v
 
 ### Filtrado Colaborativo Basado en Ítems (ItemCF)
 
-ItemCF calcula la similitud entre pares de ítems en función de los usuarios coincidentes y luego recomienda ítems similares a aquellos con los que el usuario objetivo ya interactuó.
+Suma la similitud entre el candidato `i` y cada producto `j` del historial de clics `H(u)`.
 
 ```text
-score(u, i) = Σ_{j ∈ H(u)} sim(i, j) · R[u, j]  /  Σ_{j ∈ H(u)} |sim(i, j)|
+score(u, i) = Σ_{j ∈ H(u)} sim(i, j)
 ```
 
-donde `H(u)` es el conjunto de ítems en el historial del usuario `u`.
+Si contamos los usuarios en común con las zapatillas y con los calcetines, el gel obtiene `2 + 1 = 3` puntos y el reloj `1 + 1 = 2`. Las siguientes medidas ajustan el peso de cada coincidencia.
 
 - **Fortalezas**: Las relaciones entre ítems son más estables en el tiempo que las preferencias de los usuarios, lo que hace que el precálculo offline y la consulta online sean rápidos y explicables («Porque viste X»).
 - **Limitaciones**: Tiende a favorecer los ítems populares y puede estrechar las recomendaciones en torno al nicho actual del usuario.
@@ -62,6 +75,8 @@ def build_item_similarity(user_histories: dict[str, set[str]]) -> dict[str, dict
     co_counts = defaultdict(lambda: defaultdict(float))
 
     for items in user_histories.values():
+        if not items:
+            continue
         # Penalización IUF para usuarios muy activos
         weight = 1.0 / math.log(1.0 + len(items))
         for i in items:

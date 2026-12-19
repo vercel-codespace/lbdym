@@ -4,7 +4,11 @@ sidebar_position: 5
 
 # Atelier pratique : mini système de recommandation multi-étapes en Python
 
-Lire des schémas d'architecture aide à développer son intuition, mais exécuter les quatre étapes de bout en bout permet de comprendre concrètement chaque mécanisme. Voici un **script Python 3 complet et sans dépendance externe** qui implémente un mini système de recommandation fonctionnel :
+Dans [vos premières recommandations](../first-recommendations), vous avez choisi deux produits pour Alice. La boutique dispose maintenant de **quatre places**, d’un catalogue plus large et de l’historique de clics d’une personne supplémentaire. Le calcul du score tient aussi compte du prix et de la fréquence des clics sur chaque produit. L’ordre peut donc changer.
+
+Seul **Python 3** est nécessaire. Au premier essai, comparez les lignes 2 et 3 du résultat. Quel produit prend la quatrième place quand la boutique cherche à éviter de proposer deux paires de chaussures similaires ?
+
+## Ce que fait le script
 
 1. **Récupération multi-canaux** (ItemCF + rappel de contenu par catégorie)
 2. **Construction des caractéristiques** (score CF, correspondance de catégorie, popularité lissée de l'élément, affinité de prix)
@@ -110,7 +114,7 @@ def rank_candidates(user_id, candidates, user_history):
         f_cat_match = 1.0 if meta["cat"] in liked_cats else 0.0
         f_price_sim = 1.0 / (1.0 + abs(meta["price"] - avg_price) / 100.0)
 
-        # Modèle de classement logistique appris simulé : sigmoid(w^T x + b)
+        # Score logistique sigmoid(w^T x + b) avec des poids choisis à la main
         logit = (
             1.8 * f_recall
             + 6.0 * f_ctr
@@ -199,7 +203,7 @@ if __name__ == "__main__":
 ## Ce qu'il faut observer lors de l'exécution
 
 1. **Synergie multi-canaux** : remarquez comment `shoe_road` entre via le *rappel de contenu* (même catégorie `shoes` que le clic d'Alice), tandis que `energy_gel`, `gps_watch` et `water_vest` entrent via *ItemCF* (co-cliqués par des coureurs similaires, Bob et Carol).
-2. **Popularité lissée + combinaison de caractéristiques** : le classement fin combine la force du rappel, le CTR lissé bayésien, la correspondance de catégorie et l'affinité de prix en une probabilité calibrée `p_click ∈ (0, 1)`.
+2. **Comment lire les scores.** Nous avons choisi les poids à la main pour combiner le score initial, le taux de clics avec lissage bayésien, la correspondance de catégorie et la proximité des prix. Le script affiche `p_click` comme un score entre 0 et 1. Le gel arrive en tête avec `0.807`. On ne peut pas en déduire qu’Alice a 80,7 % de chances de cliquer dessus.
 3. **Pourquoi MMR compte** : avant reclassement, `shoe_road` (`0.499`) devance `water_vest` (`0.482`) pour la position n° 4 en raison de la correspondance avec la catégorie `shoes` d'Alice, ce qui place deux chaussures dans le Top-4 (`Recall@4 = 0.667`, `NDCG@4 = 0.765`). Après MMR (`lam = 0.7`), la seconde chaussure redondante est pénalisée et remplacée par `water_vest`, faisant passer `Recall@4` à `1.000` et `NDCG@4` à `0.967`.
 
 ## Comment faire évoluer cet atelier vers un projet réel

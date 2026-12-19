@@ -1,70 +1,67 @@
 ---
 sidebar_position: 1
 slug: /intro
+sidebar_label: Commencez ici
 ---
 
-# Vue d'ensemble des algorithmes de recommandation
+# Qu’est-ce qu’un système de recommandation ?
 
-Les systèmes de recommandation prédisent quels éléments (produits, articles, vidéos, morceaux de musique ou contacts) sont les plus pertinents pour un utilisateur donné dans un contexte précis. Plutôt que de reposer sur un unique modèle monolithique, les systèmes de recommandation modernes en production adoptent une **architecture en entonnoir multi-étapes** afin d'équilibrer pertinence, latence et diversité sur des millions de candidats.
+Alice ouvre l’application d’un magasin de sport. Elle n’a encore rien saisi dans la barre de recherche et la première rangée lui propose déjà une montre GPS. Comment la montre est-elle arrivée là ?
 
-## Le pipeline multi-étapes
+Un **système de recommandation** (ou **RecSys**) choisit quoi proposer et dans quel ordre. Une application de musique le fait quand elle choisit le prochain morceau. Une boutique le fait quand elle remplit les deux emplacements sous « Vous aimerez peut-être ».
 
-Lorsqu'il faut répondre à une requête utilisateur avec un budget de latence strict (généralement 50 à 200 ms de bout en bout), il est impossible de scorer chaque élément d'un catalogue de plusieurs millions d'articles avec un réseau de neurones lourd. Les systèmes réduisent donc progressivement l'ensemble des candidats :
+Vous pouvez [choisir vous-même deux articles pour Alice](./first-recommendations). Il suffit de savoir additionner.
 
-```text
-Catalogue complet d'éléments (10^6 - 10^8 éléments)
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 1. Récupération / Rappel (10^2 - 10^3)  │  Génération rapide de candidats (CF, Two-Tower + ANN, règles)
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 2. Pré-classement (optionnel, ~10^2)    │  Modèle léger pour filtrer rapidement les candidats
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 3. Classement fin (~10 - 50)            │  Modèles riches à croisement / séquentiels (DeepFM, DCN, DIN)
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 4. Reclassement (Top-K affiché)         │  Diversité (MMR/DPP), règles métier, déduplication, régulation
-└─────────────────────────────────────────┘
-```
+## Que sait la boutique ?
 
-### Responsabilités de chaque étape
+Dans un système de recommandation, la personne qui reçoit les suggestions est l’**utilisateur**. Chacune des choses que la boutique peut lui proposer est un **article**. L’ensemble des articles forme le **catalogue**.
 
-| Étape | Objectif | Taille typique des candidats | Algorithmes courants |
-| --- | --- | --- | --- |
-| **Récupération (Retrieval / Recall)** | Maximiser la couverture des éléments pertinents avec une latence très faible | Millions → Centaines | ItemCF, Swing, factorisation matricielle, Two-Tower + ANN |
-| **Pré-classement (Coarse Ranking)** | Filtrer à faible coût les résultats issus de la récupération multi-canaux | Milliers → Centaines | Régression logistique, MLP léger, modèles distillés |
-| **Classement fin (Fine Ranking)** | Prédire précisément les objectifs d'engagement (CTR, CVR, temps de visionnage) | Centaines → Dizaines | FM, Wide & Deep, DeepFM, DCN, DIN, multi-tâches (MMoE) |
-| **Reclassement (Re-ranking)** | Optimiser l'expérience à l'échelle de la liste plutôt que les scores individuels | Dizaines → Top-K final | MMR, DPP, Transformers *listwise*, contraintes métier |
+Alice a cliqué sur des chaussures de course Pro et sur des chaussettes de trail. Chaque clic est une **interaction** entre un utilisateur et un article. Que peut-on en déduire ?
 
-## Retour explicite vs implicite
+| Ce qui s’est passé | Ce que la boutique peut en déduire |
+| --- | --- |
+| Alice a donné cinq étoiles aux chaussettes. | Elle a exprimé directement une préférence. C’est un **retour explicite**. |
+| Alice a cliqué sur les chaussures. | Elles lui plaisent peut-être, ou elle voulait simplement vérifier le prix. C’est un **retour implicite**. |
+| Alice n’a jamais cliqué sur la montre. | L’a-t-elle seulement vue ? L’absence de clic, à elle seule, nous apprend peu de choses. |
 
-Les modèles de recommandation apprennent à partir de deux grandes catégories de signaux utilisateur :
+La situation compte aussi. Alice cherche peut-être un cadeau aujourd’hui. Une recommandation tente de deviner ce qui lui serait utile **en ce moment**.
 
-- **Retour explicite (*explicit feedback*)** : expressions directes de préférence telles que les notes de 1 à 5 étoiles, les mentions « j'aime » / « je n'aime pas » ou les avis. Le signal est très clair, mais extrêmement parcimonieux car la plupart des utilisateurs notent rarement les éléments.
-- **Retour implicite (*implicit feedback*)** : journaux comportementaux tels que les clics, vues, temps de consultation, ajouts au panier, achats ou passages rapides (*skips*). Ces signaux sont abondants et reflètent le comportement réel, mais ils sont bruités (l'absence de clic ne signifie pas toujours un désintérêt ; un clic peut être accidentel).
+## Pourquoi une montre ?
 
-Les systèmes modernes à grande échelle s'appuient principalement sur le **retour implicite**, en combinant souvent plusieurs objectifs (clic, complétion, mention « j'aime », achat) grâce à l'apprentissage multi-tâches.
+Imaginons trois façons de remplir les deux mêmes emplacements.
 
-## Feuille de route de la documentation
+| Règle | Suggestion possible | Motif |
+| --- | --- | --- |
+| Montrer les articles populaires | Un tapis de yoga | Beaucoup de clients ont cliqué dessus cette semaine. |
+| Comparer les caractéristiques des articles | Des chaussures Lite | Elles appartiennent à la même catégorie que les Pro sur lesquelles Alice a cliqué. |
+| Repérer des goûts communs | Une montre GPS | D’autres clients qui ont cliqué sur les mêmes chaussures et chaussettes ont aussi cliqué sur la montre. |
 
-- **Intuition de bout en bout** : [Comment fonctionne une requête de recommandation](./request-walkthrough) — suivez une vraie requête utilisateur à travers toutes les étapes avec des chiffres concrets.
-- **Fondamentaux** : [Filtrage collaboratif](./fundamentals/collaborative-filtering), [Filtrage basé sur le contenu](./fundamentals/content-based) et [Factorisation matricielle](./fundamentals/matrix-factorization).
-- **Modèles de Deep Learning** : [Récupération Two-Tower](./deep-learning/two-tower-retrieval), [Classement CTR et croisement de caractéristiques](./deep-learning/ctr-ranking) et [Recommandation séquentielle](./deep-learning/sequential-recommendation).
-- **Évaluation et production** : [Métriques d'évaluation](./evaluation-and-serving/evaluation-metrics), [Démarrage à froid et reclassement](./evaluation-and-serving/cold-start-and-reranking), [Ingénierie des caractéristiques et échantillonnage](./evaluation-and-serving/feature-engineering-and-data), [Serving en ligne et recherche ANN](./evaluation-and-serving/serving-architecture-and-ann) et [Biais et guide de dépannage](./evaluation-and-serving/debugging-and-biases).
-- **Tutoriels pratiques** : [Implémentation de bout en bout](./practical-tutorials/end-to-end-implementation), [E-commerce](./practical-tutorials/ecommerce-recommendation), [Flux de vidéos courtes](./practical-tutorials/short-video-feed), [Flux d'actualités et sociaux](./practical-tutorials/news-and-social-feed) et [Atelier pratique : mini système de recommandation multi-étapes](./practical-tutorials/hands-on-mini-recsys).
-- **Glossaire** : [Glossaire des termes](./glossary).
-- **Références** : [Lectures complémentaires et index d'articles](./references).
+La première règle donne les mêmes suggestions à tout le monde. C’est une bonne **méthode de référence**, une approche simple à laquelle comparer les autres. Elle fonctionne aussi quand on ne sait rien d’un nouveau visiteur, une difficulté appelée [démarrage à froid](./evaluation-and-serving/cold-start-and-reranking).
 
-## Références
+Les deux autres règles **personnalisent** la liste pour Alice. Comparer les caractéristiques des articles s’appelle le [filtrage basé sur le contenu](./fundamentals/content-based). Repérer des habitudes communes dans les actions des utilisateurs s’appelle le [filtrage collaboratif](./fundamentals/collaborative-filtering). La boutique peut combiner les deux.
 
-- Ricci, F., Rokach, L., & Shapira, B. (Eds.). *Recommender Systems Handbook*. Springer.
-- Aggarwal, C. C. (2016). *Recommender Systems: The Textbook*. Springer.
-- Covington, P., Adams, J., & Sargin, E. (2016). [Deep Neural Networks for YouTube Recommendations](https://doi.org/10.1145/2959100.2959190). *ACM RecSys 2016*.
+## Comment la boutique décide-t-elle quoi afficher ?
+
+1. La **recherche de candidats** rassemble une courte liste de possibilités, les **candidats**. Les clics en commun permettent à la montre d’y figurer.
+2. Le **classement** attribue un score à chaque candidat et place les meilleurs scores en tête. L’objectif de la boutique compte. Un article sur lequel on clique par curiosité pourrait descendre dans le classement si l’objectif est de vendre.
+3. Le **reclassement** tient compte de toute la liste. Si deux paires de chaussures presque identiques occupaient les deux premières places, la boutique pourrait remplacer l’une d’elles par la montre pour offrir plus de choix.
+
+Une fois la liste affichée, les actions d’Alice peuvent guider les prochaines suggestions. Il y a un piège. Si la boutique montre toujours des chaussures, Alice aura bien plus d’occasions de cliquer sur des chaussures que sur des montres. La boutique risque alors de croire de plus en plus à une préférence qu’elle n’a jamais vraiment vérifiée.
+
+## Pour continuer
+
+1. [Faites vos premières recommandations](./first-recommendations) en comptant les clics. Changez une règle et observez quel article arrive deuxième.
+2. [Suivez une requête dans une boutique plus grande](./request-walkthrough) pour voir comment on passe de deux millions de produits à cinq.
+3. [Vérifiez les résultats](./evaluation-and-serving/evaluation-metrics) à l’aide des clics d’Alice la semaine suivante.
+
+Si vous connaissez un peu Python, essayez l’[atelier pratique](./practical-tutorials/hands-on-mini-recsys). Le [glossaire](./glossary) vous aidera à comprendre les termes inconnus.
+
+<details>
+<summary>Explorer les guides techniques</summary>
+
+- **Apprendre des interactions passées** · [Factorisation matricielle](./fundamentals/matrix-factorization), [recherche à deux tours](./deep-learning/two-tower-retrieval), [prédiction des clics](./deep-learning/ctr-ranking) et [recommandation séquentielle](./deep-learning/sequential-recommendation)
+- **Exploiter un service** · [Données d’entraînement](./evaluation-and-serving/feature-engineering-and-data), [recherche rapide](./evaluation-and-serving/serving-architecture-and-ann), [biais et dépannage](./evaluation-and-serving/debugging-and-biases)
+- **Construire un système** · [Guide de mise en œuvre](./practical-tutorials/end-to-end-implementation), [commerce en ligne](./practical-tutorials/ecommerce-recommendation), [vidéos courtes](./practical-tutorials/short-video-feed), [actualités et réseaux sociaux](./practical-tutorials/news-and-social-feed)
+- **Pour aller plus loin** · [Articles, livres et jeux de données](./references)
+
+</details>

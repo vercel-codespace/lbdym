@@ -4,9 +4,26 @@ sidebar_position: 3
 
 # Matrix Factorization
 
-**Matrix Factorization (MF)** maps both users and items into a shared low-dimensional **latent factor space** of dimension `k` (typically 32–256). Instead of memorizing sparse pairwise overlaps, MF learns dense embeddings that generalize across unseen user–item pairs.
+How can we score the GPS watch for Alice when her row in the [click table](./collaborative-filtering) has a blank there? **Matrix factorization (MF)** learns two smaller tables from the click patterns. One gives each shopper a short list of numbers, or **vector**. The other gives each product a vector of the same length. These learned vectors are called **embeddings**.
 
-## Core Formulation
+## From two vectors to one score
+
+Suppose Alice’s vector is `[2, 1]`. To compare it with a product vector, multiply the numbers in matching positions and add the results. This is the **dot product**.
+
+| Product | Example vector | Score for Alice |
+| --- | --- | --- |
+| Energy gel | `[3, 0]` | `2 × 3 + 1 × 0 = 6` |
+| GPS watch | `[0, 3]` | `2 × 0 + 1 × 3 = 3` |
+
+The gel ranks first for Alice. For a shopper with vector `[1, 2]`, the scores swap and the watch wins. These invented numbers illustrate ordering. A score of 6 has no fixed meaning on its own.
+
+## Where do the numbers come from?
+
+During **training**, the model repeatedly adjusts the vectors to better fit past behavior. One approach rewards ranking a clicked product above an unclicked one. When Carol clicks the watch, training can change the watch vector. That can change Alice’s score too, because everyone shares the same watch vector.
+
+Each position in a vector is a **latent factor**. It captures a pattern learned from the data and may have no simple name like “running.” In the formulas below, `k` is the number of factors in each vector. Here `k = 2`.
+
+## Formulas and training methods (optional)
 
 Given a sparse interaction matrix `R` of shape `|U| × |I|`, matrix factorization approximates each entry as the inner product of a user latent vector `p_u` and an item latent vector `q_i`, often augmented with global and entity bias terms:
 
@@ -26,7 +43,7 @@ r_hat(u, i) = μ + b_u + b_i + dot(p_u, q_i)
 For explicit ratings, minimize regularized squared error over observed entries `(u, i) ∈ Ω`:
 
 ```text
-L = Σ_{(u, i) ∈ Ω} (r(u, i) - r_hat(u, i))^2 + λ · (‖p_u‖^2 + ‖q_i‖^2 + b_u^2 + b_i^2)
+L = Σ_{(u, i) ∈ Ω} [(r(u, i) - r_hat(u, i))^2 + λ · (‖p_u‖^2 + ‖q_i‖^2 + b_u^2 + b_i^2)]
 ```
 
 Optimized via **Stochastic Gradient Descent (SGD)** or **Alternating Least Squares (ALS)**.

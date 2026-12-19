@@ -17,14 +17,14 @@ function HomepageHeader() {
         </Heading>
         <p className="hero__subtitle">
           <Translate id="homepage.hero.tagline">
-            A practical guide to modern recommendation algorithms
+            How do apps decide what to recommend to you?
           </Translate>
         </p>
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"
             to="/docs/intro">
-            <Translate id="homepage.hero.startReading">Start Reading</Translate>
+            <Translate id="homepage.hero.startReading">Start with the basics</Translate>
           </Link>
         </div>
       </div>

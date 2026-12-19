@@ -3,10 +3,10 @@
     "message": "RecSys Docs"
   },
   "homepage.hero.tagline": {
-    "message": "モダンな推薦アルゴリズムの実践ガイド"
+    "message": "アプリはあなたへのおすすめをどうやって決めるのでしょう？"
   },
   "homepage.hero.startReading": {
-    "message": "読み始める"
+    "message": "基礎から始める"
   },
   "homepage.meta.title": {
     "message": "RecSys Docs"
@@ -14,23 +14,23 @@
   "homepage.meta.description": {
     "message": "推薦アルゴリズム、候補生成（リトリーバル）、ランキング、評価に関する技術ドキュメント。"
   },
-  "homepage.features.foundations.title": {
-    "message": "古典的基礎アルゴリズム"
+  "homepage.features.exercise.title": {
+    "message": "商品を2つ選んでみよう"
   },
-  "homepage.features.foundations.description": {
-    "message": "協調フィルタリング、コンテンツベース手法、行列分解（SVD、ALS、BPR）を明確な数式と実践的なトレードオフで理解します。"
+  "homepage.features.exercise.description": {
+    "message": "数件のクリック履歴をもとに、アリスにランニング用品をすすめてみましょう。ルールを1つ変えると、順位はどう変わるでしょうか。"
   },
-  "homepage.features.deepLearning.title": {
-    "message": "深層候補生成とランキング"
+  "homepage.features.walkthrough.title": {
+    "message": "200万点から5点へ"
   },
-  "homepage.features.deepLearning.description": {
-    "message": "ツータワー＋ANN候補生成、特徴量交差CTRモデル（FM、DeepFM、DCN）、DINやSASRecなどの系列アテンション構造を探求します。"
+  "homepage.features.walkthrough.description": {
+    "message": "大きなお店で推薦のリクエストを追いかけます。得点が4位のソックスが画面では2番目に並ぶ理由を探りましょう。"
   },
   "homepage.features.evaluation.title": {
-    "message": "評価と本番運用"
+    "message": "おすすめは役に立った？"
   },
   "homepage.features.evaluation.description": {
-    "message": "Recall@K、NDCG、GAUC、オンラインA/Bテストによる性能評価、さらにコールドスタート対策やリスト単位の多様性リランキング（MMR、DPP）に取り組みます。"
+    "message": "おすすめした商品とアリスが翌週クリックした商品を比べ、クリックからわかることと、その限界を学びます。"
   },
   "theme.ErrorPageContent.title": {
     "message": "エラーが発生しました",

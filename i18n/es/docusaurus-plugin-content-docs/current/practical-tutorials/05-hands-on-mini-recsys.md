@@ -4,7 +4,11 @@ sidebar_position: 5
 
 # Laboratorio Práctico: Mini Recomendador Multietapa en Python
 
-Leer diagramas de arquitectura ayuda a construir intuición, pero ejecutar las cuatro etapas de principio a fin hace que cada concepto encaje por completo. A continuación tienes un **script completo de Python 3 sin dependencias externas** que implementa un mini sistema de recomendación funcional:
+En [tus primeras recomendaciones](../first-recommendations) elegiste dos productos para Alice. Ahora la tienda tiene **cuatro espacios**, un catálogo más amplio y el historial de clics de una persona más. La puntuación también tiene en cuenta el precio y la frecuencia con que la gente hace clic en cada producto, así que el orden puede cambiar.
+
+Solo necesitas **Python 3**. La primera vez, compara las líneas 2 y 3 del resultado. ¿Qué producto ocupa el cuarto puesto cuando la tienda intenta evitar mostrar dos pares de zapatillas similares?
+
+## Qué hace el programa
 
 1. **Recuperación Multicanal** (ItemCF + Recuperación por Contenido de Categoría)
 2. **Construcción de Características** (puntuación CF, coincidencia de categoría, popularidad suavizada del ítem, afinidad de precio)
@@ -110,7 +114,7 @@ def rank_candidates(user_id, candidates, user_history):
         f_cat_match = 1.0 if meta["cat"] in liked_cats else 0.0
         f_price_sim = 1.0 / (1.0 + abs(meta["price"] - avg_price) / 100.0)
 
-        # Ranker logístico aprendido simulado: sigmoid(w^T x + b)
+        # Puntuación logística sigmoid(w^T x + b) con pesos elegidos a mano
         logit = (
             1.8 * f_recall
             + 6.0 * f_ctr
@@ -199,7 +203,7 @@ if __name__ == "__main__":
 ## Qué Observar al Ejecutarlo
 
 1. **Sinergia multicanal**: Observa cómo `shoe_road` entra a través de la *Recuperación por Contenido* (misma categoría `shoes` que el clic de Alice), mientras que `energy_gel`, `gps_watch` y `water_vest` entran mediante *ItemCF* (co-clicados por corredores similares como Bob y Carol).
-2. **Popularidad suavizada + combinación de características**: El ranking fino combina la fuerza del recall, el CTR suavizado bayesiano, la coincidencia de categoría y la afinidad de precio en una probabilidad calibrada `p_click ∈ (0, 1)`.
+2. **Cómo leer las puntuaciones.** Elegimos los pesos a mano para combinar la puntuación inicial, la tasa de clics con suavizado bayesiano, la coincidencia de categoría y la similitud de precios. El programa muestra `p_click` como una puntuación entre 0 y 1. El gel queda primero con `0.807`. De ahí no se deduce que Alice tenga un 80,7 % de probabilidades de hacer clic en él.
 3. **Por qué importa MMR**: Antes del re-ranking, `shoe_road` (`0.499`) supera por poco a `water_vest` (`0.482`) por la posición #4 debido a la coincidencia con la categoría `shoes` de Alice, colocando dos zapatillas en el Top-4 (`Recall@4 = 0.667`, `NDCG@4 = 0.765`). Después de MMR (`lam = 0.7`), la segunda zapatilla redundante recibe penalización y es reemplazada por `water_vest`, elevando `Recall@4` a `1.000` y `NDCG@4` a `0.967`.
 
 ## Cómo Escalar Este Laboratorio a un Proyecto Real

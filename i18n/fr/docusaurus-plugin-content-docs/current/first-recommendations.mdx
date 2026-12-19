@@ -1,0 +1,73 @@
+---
+sidebar_position: 1.25
+---
+
+import RankingDemo from '@site/src/components/RankingDemo';
+
+# Faites vos premières recommandations
+
+Un magasin de sport a de la place pour proposer **deux articles** à Alice. Votre objectif est de prédire sur quels articles elle cliquera pour la première fois la semaine prochaine. Pouvez-vous y arriver avec seulement quelques clics passés ?
+
+## 1. Trouver des candidats
+
+Voici les clics enregistrés par le magasin jusqu’à aujourd’hui. Chaque article ne compte qu’une fois par client.
+
+| Client | Articles sur lesquels le client a cliqué |
+| --- | --- |
+| Alice | Chaussures Pro, chaussettes de trail |
+| Bob | Chaussures Pro, chaussures Lite, gilet d’hydratation, gel énergétique |
+| Carol | Chaussures Pro, chaussettes de trail, montre GPS, gel énergétique |
+| Erin | Tapis de yoga, haltères |
+
+Bob et Carol ont chacun cliqué sur au moins un article qu’Alice a aussi consulté. Rassemblez les autres produits sur lesquels ils ont cliqué, retirez les doublons et écartez tout ce sur quoi Alice a déjà cliqué. Il reste quatre **candidats**.
+
+Le tapis de yoga ne figure pas dans la liste. Erin n’a aucun clic en commun avec Alice, donc cette méthode ne permet pas de faire découvrir le tapis à Alice.
+
+## 2. Attribuer des points à chaque candidat
+
+Comptez le nombre d’articles que chaque client a en commun avec Alice. **Bob en a un** (les chaussures Pro) et **Carol en a deux** (les chaussures Pro et les chaussettes de trail).
+
+Chaque client apporte autant de points à chacun des candidats sur lesquels il a cliqué. Par exemple, Bob et Carol ont tous les deux cliqué sur le gel énergétique. Il reçoit donc **1 + 2 = 3 points**. Seul Bob a cliqué sur le gilet d’hydratation, qui reçoit **1 point**.
+
+**À vous de jouer.** Combien de points obtiennent la montre GPS et les chaussures Lite ? Quels sont les deux articles que vous afficheriez ?
+
+<details>
+<summary>Vérifier votre réponse</summary>
+
+La montre obtient **2** points grâce à Carol. Les chaussures Lite en obtiennent **1** grâce à Bob. Le gel énergétique (3) et la montre GPS (2) occupent les deux places. C’est une forme simple de [filtrage collaboratif](./fundamentals/collaborative-filtering).
+
+</details>
+
+## 3. Changer une règle
+
+Alice a regardé des chaussures. Et si on ajoutait des points aux articles d’une catégorie sur laquelle elle a déjà cliqué ? Seules les chaussures Lite remplissent cette condition. Cet indice repose sur le [contenu des articles](./fundamentals/content-based).
+
+Essayez d’ajouter **1** point, puis **2**. Observez ce qui se passe à la deuxième place. En cas d’égalité, on garde l’ordre initial.
+
+<RankingDemo
+  gel="Gel énergétique"
+  watch="Montre GPS"
+  shoes="Chaussures Lite"
+  vest="Gilet d’hydratation"
+  bonus="Points supplémentaires pour une catégorie en commun"
+  result="Les deux recommandations pour Alice"
+/>
+
+Avec 1 point de plus, les chaussures Lite arrivent à égalité avec la montre à 2 points et restent derrière elle. Avec 2 points de plus, elles atteignent 3 points et prennent la place de la montre. **Les clics sont restés les mêmes. Nous avons changé le poids accordé à un indice.**
+
+Ces points servent uniquement à classer les produits. Un score de 3 ne signifie pas que la probabilité d’un clic est de 3 %. Ici, nous avons fixé la règle nous-mêmes. Un modèle d’apprentissage automatique peut apprendre quel poids donner à chaque indice en s’exerçant sur des exemples de recommandations passées et leurs résultats. C’est ce qu’on appelle l’**entraînement**.
+
+## 4. Vérifier les résultats avec les clics de la semaine suivante
+
+Imaginons que nous testions les deux règles à l’aide d’anciennes données. Jusqu’ici, nous avons gardé les clics de la semaine suivante cachés pour éviter d’utiliser les réponses par mégarde lors de nos prédictions.
+
+Alice a ensuite cliqué sur **le gel énergétique, la montre GPS et le gilet d’hydratation**.
+
+| Points supplémentaires | Nos deux premières suggestions | Bonnes prédictions |
+| --- | --- | --- |
+| 0 | Gel énergétique, montre GPS | 2 sur 2 |
+| 2 | Gel énergétique, chaussures Lite | 1 sur 2 |
+
+Pour Alice, les points supplémentaires ont écarté un article sur lequel elle a ensuite cliqué. Le cas d’une seule cliente ne suffit pas pour choisir une règle pour tout le magasin. Et les données ne nous disent pas sur quoi elle aurait cliqué si on lui avait présenté une autre liste.
+
+Vous pouvez maintenant [suivre une requête dans une boutique de deux millions de produits](./request-walkthrough) ou [apprendre à comparer les deux listes](./evaluation-and-serving/evaluation-metrics). L’[atelier Python](./practical-tutorials/hands-on-mini-recsys) reprend les mêmes clients avec un catalogue plus grand et une autre règle de calcul des scores.

@@ -4,9 +4,26 @@ sidebar_position: 3
 
 # Factorización de Matrices
 
-La **Factorización de Matrices (MF)** proyecta tanto a los usuarios como a los ítems en un **espacio de factores latentes** compartido de baja dimensión `k` (normalmente entre 32 y 256). En lugar de memorizar coincidencias dispersas por pares, MF aprende embeddings densos que generalizan hacia pares usuario–ítem nunca observados.
+¿Cómo puntuamos el reloj GPS para Alice si esa casilla de la [tabla de clics](./collaborative-filtering) está vacía? La **factorización de matrices (MF)** aprende dos tablas más pequeñas a partir de los patrones de clics. Una asigna a cada persona una lista corta de números, o **vector**. La otra asigna a cada producto un vector de la misma longitud. Estos vectores aprendidos se llaman **embeddings**.
 
-## Formulación Principal
+## De dos vectores a una puntuación
+
+Supongamos que el vector de Alice es `[2, 1]`. Para compararlo con el vector de un producto, multiplica los números que ocupan la misma posición y suma los resultados. Es el **producto escalar**.
+
+| Producto | Vector de ejemplo | Puntuación para Alice |
+| --- | --- | --- |
+| Gel energético | `[3, 0]` | `2 × 3 + 1 × 0 = 6` |
+| Reloj GPS | `[0, 3]` | `2 × 0 + 1 × 3 = 3` |
+
+Para Alice, el gel queda primero. Para una persona con el vector `[1, 2]`, las puntuaciones se invierten y gana el reloj. Estas cifras ficticias ilustran cómo ordenar los productos. Un 6 por sí solo carece de significado fijo.
+
+## ¿De dónde salen los números?
+
+Durante el **entrenamiento**, el modelo ajusta una y otra vez los vectores para reflejar mejor el comportamiento pasado. Un método consiste en premiar que un producto con clic aparezca por encima de otro sin clic. Si Carol hace clic en el reloj, el entrenamiento puede cambiar el vector del reloj. Esto puede cambiar también la puntuación para Alice, porque el reloj tiene el mismo vector para todos.
+
+Cada posición del vector es un **factor latente**. Representa un patrón aprendido a partir de los datos que quizá no tenga un nombre sencillo como «correr». En las fórmulas siguientes, `k` es el número de factores de cada vector. Aquí `k = 2`.
+
+## Fórmulas y métodos de entrenamiento (opcional)
 
 Dada una matriz dispersa de interacciones `R` de forma `|U| × |I|`, la factorización de matrices aproxima cada entrada como el producto interno de un vector latente de usuario `p_u` y un vector latente de ítem `q_i`, a menudo enriquecido con términos de sesgo global y por entidad:
 
@@ -26,7 +43,7 @@ r_hat(u, i) = μ + b_u + b_i + dot(p_u, q_i)
 Para calificaciones explícitas, se minimiza el error cuadrático regularizado sobre las entradas observadas `(u, i) ∈ Ω`:
 
 ```text
-L = Σ_{(u, i) ∈ Ω} (r(u, i) - r_hat(u, i))^2 + λ · (‖p_u‖^2 + ‖q_i‖^2 + b_u^2 + b_i^2)
+L = Σ_{(u, i) ∈ Ω} [(r(u, i) - r_hat(u, i))^2 + λ · (‖p_u‖^2 + ‖q_i‖^2 + b_u^2 + b_i^2)]
 ```
 
 Se optimiza mediante **Descenso de Gradiente Estocástico (SGD)** o **Mínimos Cuadrados Alternados (ALS)**.

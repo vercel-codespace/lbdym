@@ -4,68 +4,86 @@ sidebar_position: 1
 
 # Métricas de Evaluación
 
-Evaluar un algoritmo de recomendación requiere ir más allá de una única puntuación de precisión. Las métricas offline guían la iteración rápida de modelos, mientras que las pruebas A/B en línea validan el impacto real en los usuarios.
+¿Ayudaron las recomendaciones a Alice a encontrar lo que buscaba? Primero hay que decidir qué cuenta como un acierto. Si queremos que descubra productos nuevos, un clic en uno de ellos es una pista. Si queremos vender más, podemos contar las compras.
+
+## Evalúa dos recomendaciones a mano
+
+En una **evaluación offline** volvemos a un momento del pasado. Elige una fecha de corte y usa solo la información disponible hasta entonces para recomendar productos. Reserva los clics de la semana siguiente para comprobar el resultado.
+
+1. En el [ejercicio de Alice](../first-recommendations), al sumar dos puntos por la coincidencia de categoría, recomendamos primero un **gel energético** y después unas **zapatillas Lite**.
+2. La semana siguiente, Alice hace clic en el **gel energético**, un **reloj GPS** y un **chaleco de hidratación**. Para esta prueba, esos tres productos son *relevantes*.
+3. Solo el gel figura en ambas listas. Tenemos **un acierto**.
+
+**K** indica cuántas recomendaciones evaluamos empezando por la primera. Aquí K vale 2.
+
+| Pregunta | Métrica | Resultado de Alice |
+| --- | --- | --- |
+| ¿Cuántas de las dos recomendaciones acertamos? | Precisión (Precision@2) | 1 de 2 = 50 % |
+| ¿Cuántos de los tres productos que consultó después le recomendamos? | Exhaustividad (Recall@2) | 1 de 3 ≈ 33 % |
+
+**¿Qué pasa si intercambiamos las zapatillas y el gel?** Las dos fracciones se mantienen. Pero si Alice solo mira el primer producto, se perderá el gel. Métricas como NDCG y MRR dan más puntos a los aciertos que aparecen antes.
+
+Para comparar dos métodos, repite la prueba con muchas personas y mantén la misma fecha de corte, catálogo y valor de K. Como referencia, puedes usar la puntuación media que obtendrías al recomendar los productos más populares hasta la fecha de corte.
 
 ## Métricas Offline de Recuperación y Ranking Top-K
 
-Supongamos que el sistema produce una lista ordenada Top-K de recomendaciones `L_K` para el usuario `u`, y que `G_u` es el conjunto de ítems relevantes reservados (held-out) para el usuario `u`.
-
 ### Precision@K y Recall@K
 
-- **Precision@K**: Fracción de los ítems recomendados en el Top-K que son relevantes.
-  ```text
-  Precision@K = |L_K ∩ G_u| / K
-  ```
-- **Recall@K**: Fracción de todos los ítems relevantes capturados en la lista Top-K.
-  ```text
-  Recall@K = |L_K ∩ G_u| / |G_u|
-  ```
-  *Recall@K (a menudo con K = 50, 100 o 500) es la métrica offline principal para la etapa de **Recuperación**.*
+Para el usuario `u`, `L_K` contiene los primeros K productos distintos recomendados y `G_u` los productos relevantes reservados para la prueba. `|L_K ∩ G_u|` cuenta los aciertos. En la etapa de recuperación, Recall@K indica qué fracción de los productos relevantes pasó a la lista de candidatos que se van a ordenar.
+
+```text
+Precision@K = |L_K ∩ G_u| / K
+Recall@K    = |L_K ∩ G_u| / |G_u|
+```
 
 ### NDCG@K (Normalized Discounted Cumulative Gain)
 
-Precision y Recall ignoran **en qué posición** aparecen los ítems relevantes dentro de la lista Top-K. **NDCG@K** premia colocar ítems altamente relevantes cerca de la parte superior aplicando un descuento logarítmico por posición:
+**NDCG@K** da más peso a los productos relevantes que aparecen primero. En la prueba de Alice, `rel_r` vale 1 si acertamos en la posición `r` y 0 en caso contrario. También podemos dar más puntos a una compra que a un clic.
 
 ```text
 DCG@K  = Σ_{r=1..K} (2^rel_r - 1) / log2(r + 1)
 NDCG@K = DCG@K / IDCG@K
 ```
 
-donde `IDCG@K` es el máximo DCG@K posible obtenido mediante un ordenamiento ideal.
+`IDCG@K` es el mayor valor de DCG@K posible para esos productos relevantes. Si hay al menos uno, al dividir la puntuación de la lista ideal por ese valor se obtiene 1.
 
 ### MRR (Mean Reciprocal Rank)
 
-Mide cuán pronto aparece el **primer** ítem relevante en la lista ordenada:
+**MRR** promedia los inversos de las posiciones del primer acierto entre los usuarios de `U`. Para Alice, el gel suma 1 si aparece primero o 1/2 si aparece segundo. Una lista sin aciertos suma 0.
 
 ```text
 MRR = (1 / |U|) · Σ_u (1 / rank_first_relevant(u))
 ```
 
-Resulta útil para recomendaciones similares a búsqueda donde lo más importante es encontrar rápidamente una coincidencia exacta.
+Esta medida resulta útil cuando se busca encontrar rápidamente un buen resultado.
 
 ## Métricas Offline de CTR y Calibración
 
-Para modelos de ranking fino que predicen probabilidades (como CTR o CVR):
+De cada 100 productos mostrados a los que el modelo asigna un 20 % de probabilidad de clic, ¿reciben un clic unos 20? Esa es la idea de la **calibración**. Un modelo puede ordenar bien los productos y aun así sobreestimar sus probabilidades.
 
-- **AUC (ROC-AUC)**: Probabilidad de que un par positivo elegido al azar reciba una puntuación mayor que un par negativo elegido al azar. Mide la calidad global de ordenamiento en todas las solicitudes.
-- **GAUC (Group AUC)**: Calcula el AUC **por usuario** y toma un promedio ponderado (ponderado por impresiones o clics). Dado que el ranking ocurre *dentro* del feed de un solo usuario, **GAUC se correlaciona mucho mejor con el CTR online que el AUC global**.
-- **LogLoss (Entropía Cruzada Binaria)**: Mide la calibración de probabilidades, algo crítico cuando el CTR predicho se multiplica por pujas en publicidad (`eCPM = pCTR · bid`) o se combina entre múltiples tareas.
+- **AUC (ROC-AUC)** mide con qué frecuencia, al elegir al azar un producto que recibió un clic y otro que se mostró pero no recibió ninguno, el primero tiene mayor puntuación. Los empates cuentan como medio acierto.
+- **GAUC (Group AUC)** calcula el AUC por usuario entre quienes tienen registros con y sin clic. Después calcula la media, a menudo ponderada por el número de productos mostrados. Así se comparan productos que vio la misma persona.
+- La **pérdida logarítmica (LogLoss o entropía cruzada binaria)** penaliza especialmente los errores cometidos con mucha confianza. Cuanto menor sea, mejor. Para comprobar la calibración, agrupa predicciones similares y compara las tasas de clics previstas con las observadas.
 
 ## Métricas Más Allá de la Precisión
 
-Optimizar únicamente la relevancia suele colapsar las recomendaciones en ítems repetitivos y populares. Supervisa estas métricas de resguardo junto con la precisión:
+Una lista de cinco pares de zapatillas similares puede puntuar bien y dejar poco espacio para descubrir otros productos.
 
-- **Cobertura de Catálogo (Catalog Coverage)**: Porcentaje de ítems únicos del catálogo recomendados al menos a un usuario.
-- **Diversidad Intralista (ILD, Intra-List Diversity)**: Disimilitud promedio por pares entre los ítems de una misma lista de recomendaciones.
-- **Novedad / Exposición de Cola Larga**: Frecuencia con la que ítems no masivos o recientes reciben impresiones.
+- La **cobertura del catálogo** mide la proporción de productos recomendados a al menos una persona.
+- La **diversidad dentro de la lista (ILD)** mide la diferencia media entre los pares de productos de una misma lista.
+- La **novedad y la exposición de la cola larga** indican con qué frecuencia se ven productos desconocidos o poco populares.
 
 ## Pruebas A/B en Línea
 
-Las métricas offline sufren de **sesgo de exposición** (solo se observa retroalimentación sobre los ítems que el modelo previo en producción decidió mostrar). Todo cambio importante debe validarse mediante pruebas A/B aleatorizadas en línea:
+Alice solo puede hacer clic en productos que llega a ver. Si el sistema anterior apenas mostraba relojes, los registros podrían subestimar su interés por ellos. Ese es el **sesgo de exposición**.
 
-- **Interacción a corto plazo**: CTR, Tasa de Conversión (CVR), Tiempo Promedio de Permanencia (Dwell Time), Tasa de Finalización.
-- **Salud a largo plazo**: Usuarios Activos Diarios/Semanales (DAU/WAU), Retención de Usuarios, Ingreso por Usuario (ARPU), tasas de cancelación de suscripción u ocultamiento.
-- **Métricas de resguardo del sistema**: Latencia P99, tasa de errores y costo de cómputo por cada mil solicitudes (presupuesto de QPS).
+En una **prueba A/B** se asigna al azar a cada usuario al sistema actual o al nuevo. Elige de antemano un objetivo, como el porcentaje de personas que compran algo en una semana. Compara los grupos y comprueba si la diferencia podría deberse al azar.
+
+- A corto plazo, observa la proporción de impresiones que generan un clic (CTR), la tasa de conversión y el tiempo de permanencia.
+- A largo plazo, comprueba si los usuarios vuelven, ocultan recomendaciones o cancelan su suscripción.
+- Vigila las respuestas lentas, los errores y el coste de cómputo por cada mil solicitudes.
+
+Prueba el [ejercicio en Python](../practical-tutorials/hands-on-mini-recsys) para ver cómo cambian Recall@4 y NDCG@4 al sustituir la cuarta recomendación.
 
 ## Referencias
 

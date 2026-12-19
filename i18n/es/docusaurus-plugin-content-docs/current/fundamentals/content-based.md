@@ -4,17 +4,19 @@ sidebar_position: 2
 
 # Filtrado Basado en Contenido
 
-El **Filtrado Basado en Contenido (Content-Based Filtering)** recomienda ítems cuyos atributos coinciden con las preferencias históricas de un usuario. A diferencia del filtrado colaborativo, se apoya en las **características de los ítems** (texto, etiquetas, categorías, imágenes, audio, metadatos estructurados) en lugar de en la coincidencia entre usuarios.
+La tienda acaba de añadir unas zapatillas. Nadie ha hecho clic en ellas todavía. ¿Ya se las podemos recomendar a Alice? Sí. El **filtrado basado en contenido** compara lo que la tienda sabe de cada producto con los intereses que Alice ha mostrado. Un dato como la categoría del producto se llama **característica**.
 
-## Cómo Funciona
+## De la categoría a la puntuación
 
-Un pipeline basado en contenido consta de tres etapas:
+1. **Describe cada producto.** Un **vector** es una lista ordenada de números. Reserva tres posiciones para `[zapatillas, calcetines, nutrición]`. Un `1` señala la categoría del producto. Las zapatillas Pro se representan con `[1, 0, 0]` y los calcetines de trail con `[0, 1, 0]`.
+2. **Crea el perfil de Alice.** Alice hizo clic en ambos productos. Calcula la media de cada posición para obtener `[0.5, 0.5, 0]`.
+3. **Puntúa los candidatos.** Busca la categoría de cada producto en el perfil. Las zapatillas nuevas obtienen `0.5` y el gel energético `0`. Estas puntuaciones sirven para comparar productos. El cero solo indica que Alice aún no ha hecho clic en esa categoría.
 
-1. **Representación del Ítem**: Convertir cada ítem en un vector numérico de características `x_i`.
-2. **Construcción del Perfil de Usuario**: Agregar los vectores de los ítems con los que el usuario interactuó positivamente en un vector de perfil de usuario `p_u`.
-3. **Emparejamiento y Puntuación**: Ordenar los ítems candidatos no vistos según su similitud con `p_u` (p. ej., similitud coseno o un clasificador entrenado).
+El [filtrado colaborativo](./collaborative-filtering) detectó una relación entre las zapatillas y el gel que las categorías no reflejan. Al combinar los dos métodos, Alice puede descubrir tanto el gel como las zapatillas nuevas.
 
-### Extracción de Características del Ítem
+Aquí elegimos qué significa cada posición del vector. ¿Puede un modelo aprender esos patrones por sí mismo? Descúbrelo con la [factorización de matrices](./matrix-factorization).
+
+## Otras formas de describir los productos (opcional)
 
 - **Metadatos estructurados**: Codificaciones one-hot o multi-hot de género, marca, autor, rango de precio, idioma o ubicación.
 - **Contenido textual**:
@@ -24,13 +26,16 @@ Un pipeline basado en contenido consta de tres etapas:
 
 ### Construcción del Perfil de Usuario
 
-Un perfil de usuario sencillo pero eficaz consiste en un promedio ponderado de los vectores de los ítems con los que ha interactuado, incorporando decaimiento temporal para que los intereses recientes tengan mayor peso:
+Para dar más importancia a los clics recientes, asigna un peso positivo `a_i` a cada producto `i` del historial `H(u)`. Multiplica cada vector `x_i` por su peso, suma los resultados y divide por el peso total para obtener el perfil `p_u`.
 
 ```text
-p_u = Σ_{i ∈ H(u)} w(u, i) · decay(t_now - t_i) · x_i
+a_i = w(u, i) · decay(t_now - t_i)
+p_u = (Σ_{i ∈ H(u)} a_i · x_i) / (Σ_{i ∈ H(u)} a_i)
 ```
 
-donde `w(u, i)` refleja la intensidad de la interacción (p. ej., compra > guardado > clic) y `decay(Δt) = exp(-λ · Δt)` reduce el peso de las interacciones más antiguas.
+Aquí `w(u, i)` refleja la intensidad de la interacción (p. ej., compra > guardado > clic) y `decay(Δt) = exp(-λ · Δt)` reduce el peso de las interacciones más antiguas.
+
+Si el historial está vacío, puedes partir de las categorías que elija el usuario o mostrar productos populares.
 
 Como alternativa, se puede entrenar un modelo supervisado por usuario (o compartido) que prediga si el usuario `u` interactuará con un ítem dado `(user_features, item_features)`.
 
@@ -46,7 +51,7 @@ Como alternativa, se puede entrenar un modelo supervisado por usuario (o compart
 
 ## Sistemas de Recomendación Híbridos
 
-En la práctica, el filtrado basado en contenido puro crea una «burbuja de filtro», mientras que el filtrado colaborativo puro falla con ítems recientes. Los sistemas en producción casi siempre implementan **enfoques híbridos**:
+Un sistema **híbrido** puede combinar ambas fuentes de información en distintas etapas del proceso de recomendación.
 
 - **Recuperación multicanal**: Ejecutar en paralelo la recuperación basada en contenido y la recuperación colaborativa, y fusionar después los candidatos antes del ranking.
 - **Fusión de características**: Introducir embeddings de contenido junto con embeddings colaborativos de ID en un modelo de ranking profundo unificado (como Wide & Deep o DeepFM).

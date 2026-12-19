@@ -3,10 +3,10 @@
     "message": "推荐算法文档"
   },
   "homepage.hero.tagline": {
-    "message": "现代推荐系统算法实用指南"
+    "message": "应用是怎么决定给你推荐什么的？"
   },
   "homepage.hero.startReading": {
-    "message": "开始阅读"
+    "message": "从基础开始"
   },
   "homepage.meta.title": {
     "message": "推荐算法文档"
@@ -14,23 +14,23 @@
   "homepage.meta.description": {
     "message": "涵盖召回、排序、序列建模、评估与工程实践的推荐算法文档。"
   },
-  "homepage.features.foundations.title": {
-    "message": "经典基础算法"
+  "homepage.features.exercise.title": {
+    "message": "亲手挑选两件商品"
   },
-  "homepage.features.foundations.description": {
-    "message": "系统理解协同过滤、基于内容的推荐与矩阵分解（SVD、ALS、BPR）的数学原理与工程权衡。"
+  "homepage.features.exercise.description": {
+    "message": "根据几条点击记录，为 Alice 推荐跑步装备。改一条规则，看看排名会有什么变化。"
   },
-  "homepage.features.deepLearning.title": {
-    "message": "深度召回与排序"
+  "homepage.features.walkthrough.title": {
+    "message": "从 200 万件商品中挑出 5 件"
   },
-  "homepage.features.deepLearning.description": {
-    "message": "深入双塔 ANN 召回、特征交叉 CTR 排序模型（FM、DeepFM、DCN）以及 DIN、SASRec 等序列推荐架构。"
+  "homepage.features.walkthrough.description": {
+    "message": "跟着一次推荐请求逛逛更大的商店，看看得分排第四的跑袜为什么会出现在第二位。"
   },
   "homepage.features.evaluation.title": {
-    "message": "评估与线上实践"
+    "message": "推荐有用吗？"
   },
   "homepage.features.evaluation.description": {
-    "message": "掌握 Recall@K、NDCG、GAUC 与在线 A/B 实验，应对冷启动与多样性重排（MMR、DPP）等生产挑战。"
+    "message": "用 Alice 接下来一周的点击记录核对推荐结果。看看这些点击能说明什么，还有哪些问题无法回答。"
   },
   "theme.ErrorPageContent.title": {
     "message": "页面已崩溃。",

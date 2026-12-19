@@ -4,7 +4,11 @@ sidebar_position: 5
 
 # Hands-On Lab: Mini Multi-Stage Recommender in Python
 
-Reading architecture diagrams helps build intuition, but running all four stages end to end makes every concept click. Below is a **complete, zero-dependency Python 3 script** that implements a working mini recommender system:
+In [your first recommendations](../first-recommendations), you chose two products for Alice. Here the shop has **four spots**, a larger catalog and one more shopper’s click history. The scoring rule also considers price and how often people click each product, so the order can change.
+
+You only need **Python 3**. On your first run, compare lines 2 and 3 of the output. Which product takes fourth place when the shop tries to avoid showing two similar pairs of shoes?
+
+## What the script does
 
 1. **Multi-Channel Retrieval** (ItemCF + Category Content Recall)
 2. **Feature Construction** (CF score, category match, smoothed item popularity, price affinity)
@@ -110,7 +114,7 @@ def rank_candidates(user_id, candidates, user_history):
         f_cat_match = 1.0 if meta["cat"] in liked_cats else 0.0
         f_price_sim = 1.0 / (1.0 + abs(meta["price"] - avg_price) / 100.0)
 
-        # Simulated learned logistic ranker: sigmoid(w^T x + b)
+        # Logistic score sigmoid(w^T x + b) with hand-picked weights
         logit = (
             1.8 * f_recall
             + 6.0 * f_ctr
@@ -199,7 +203,7 @@ if __name__ == "__main__":
 ## What to Observe When You Run It
 
 1. **Multi-channel synergy**: Notice how `shoe_road` enters through *Content Recall* (same `shoes` category as Alice's click), while `energy_gel`, `gps_watch`, and `water_vest` enter through *ItemCF* (co-clicked by similar runners Bob and Carol).
-2. **Smoothed popularity + feature blending**: Fine ranking combines recall strength, Bayesian-smoothed CTR, category match, and price affinity into a calibrated probability `p_click ∈ (0, 1)`.
+2. **Read the ranking scores.** We chose the weights by hand to combine the retrieval score, click-through rate with Bayesian smoothing, category match and price similarity. The script prints `p_click` as a score between 0 and 1. A score of `0.807` puts the gel first. It doesn’t tell us that Alice has an 80.7% chance of clicking it.
 3. **Why MMR matters**: Before re-ranking, `shoe_road` (`0.499`) edges out `water_vest` (`0.482`) for slot #4 because of Alice's `shoes` category match, putting two shoes in Top-4 (`Recall@4 = 0.667`, `NDCG@4 = 0.765`). After MMR (`lam = 0.7`), the redundant second shoe is penalized and replaced by `water_vest`, raising `Recall@4` to `1.000` and `NDCG@4` to `0.967`.
 
 ## How to Extend This Lab to a Real Project

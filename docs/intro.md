@@ -1,70 +1,67 @@
 ---
 sidebar_position: 1
 slug: /intro
+sidebar_label: Start here
 ---
 
-# Recommendation Algorithms Overview
+# What is a recommendation system?
 
-Recommendation systems predict which items (products, articles, videos, songs, or connections) are most relevant to a specific user in a given context. Rather than relying on a single monolithic model, modern production recommender systems use a **multi-stage funnel architecture** to balance relevance, latency, and diversity across millions of candidate items.
+Alice opens a sports shop's app. She hasn't typed anything into the search box, yet the first row already suggests a GPS watch. How did it get there?
 
-## The Multi-Stage Pipeline
+A **recommendation system** (or **RecSys**) chooses what to suggest and in what order. A music app uses one to queue the next song. A shop uses one to fill the two spaces under “You might like.”
 
-When serving a user request under tight latency budgets (typically 50–200 ms end to end), scoring every item in a catalog of millions with a heavy neural network is infeasible. Instead, systems narrow the candidate pool progressively:
+You can [pick two products for Alice yourself](./first-recommendations). All you need is addition.
 
-```text
-Full Item Catalog (10^6 - 10^8 items)
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 1. Retrieval / Recall (10^2 - 10^3)     │  Fast candidate generation (CF, Two-Tower + ANN, Rules)
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 2. Coarse Ranking (optional, ~10^2)     │  Lightweight model to prune candidates quickly
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 3. Fine Ranking (~10 - 50)              │  Rich feature-crossing / sequence models (DeepFM, DCN, DIN)
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 4. Re-ranking (Top-K shown to user)     │  Diversity (MMR/DPP), business rules, deduplication, pacing
-└─────────────────────────────────────────┘
-```
+## What does the shop know?
 
-### Stage Responsibilities
+In a recommender, the person getting suggestions is the **user**. Each thing the shop could suggest is an **item**. All the items together form the **catalog**.
 
-| Stage | Goal | Typical Candidate Size | Common Algorithms |
-| --- | --- | --- | --- |
-| **Retrieval (Recall)** | Maximize coverage of relevant items with very low latency | Millions → Hundreds | ItemCF, Swing, Matrix Factorization, Two-Tower + ANN |
-| **Coarse Ranking** | Filter multi-channel recall results cheaply | Thousands → Hundreds | Logistic Regression, lightweight MLP, distilled models |
-| **Fine Ranking** | Predict exact engagement objectives (CTR, CVR, watch time) | Hundreds → Tens | FM, Wide & Deep, DeepFM, DCN, DIN, Multi-Task (MMoE) |
-| **Re-ranking** | Optimize list-level experience rather than pointwise scores | Tens → Final Top-K | MMR, DPP, Listwise Transformers, business constraints |
+Alice clicked on Pro running shoes and trail socks. Each click is an **interaction** between a user and an item. What can we learn from it?
 
-## Explicit vs. Implicit Feedback
+| What happened | What the shop can infer |
+| --- | --- |
+| Alice gave the socks five stars. | She directly expressed a preference. This is **explicit feedback**. |
+| Alice clicked on the shoes. | She might like them, or she might just be checking the price. This is **implicit feedback**. |
+| Alice never clicked on the watch. | Did she even see it? A missing click alone tells us very little. |
 
-Recommendation models learn from two main classes of user signals:
+The situation also matters. Alice might be shopping for a gift today. A recommendation is a guess about what would be useful **right now**.
 
-- **Explicit feedback**: Direct user expressions of preference such as 1–5 star ratings, likes/dislikes, or reviews. High signal clarity, but sparse because most users rarely rate items.
-- **Implicit feedback**: Behavioral logs such as clicks, views, dwell time, add-to-cart, purchases, or skips. Abundant and reflects real behavior, but noisy (a missing click does not always mean dislike; a click can be accidental).
+## Why a watch?
 
-Modern large-scale systems rely primarily on **implicit feedback**, often combining multiple objectives (click, completion, like, purchase) via multi-task learning.
+Imagine three ways to fill the same two spaces.
 
-## Documentation Roadmap
+| Rule | What it might suggest | Why |
+| --- | --- | --- |
+| Show what's popular | A yoga mat | Lots of shoppers clicked it this week. |
+| Match product details | Lite running shoes | They share a category with the Pro shoes Alice clicked. |
+| Look for shared interests | A GPS watch | Other shoppers who clicked the same shoes and socks also clicked the watch. |
 
-- **End-to-End Intuition**: [How a Recommendation Request Works](./request-walkthrough) — trace one real user request across all stages with concrete numbers.
-- **Fundamentals**: [Collaborative Filtering](./fundamentals/collaborative-filtering), [Content-Based Filtering](./fundamentals/content-based), and [Matrix Factorization](./fundamentals/matrix-factorization).
-- **Deep Learning Models**: [Two-Tower Retrieval](./deep-learning/two-tower-retrieval), [CTR & Feature-Crossing Ranking](./deep-learning/ctr-ranking), and [Sequential Recommendation](./deep-learning/sequential-recommendation).
-- **Evaluation & Production**: [Evaluation Metrics](./evaluation-and-serving/evaluation-metrics), [Cold Start & Re-ranking](./evaluation-and-serving/cold-start-and-reranking), [Feature Engineering & Sampling](./evaluation-and-serving/feature-engineering-and-data), [Online Serving & ANN Search](./evaluation-and-serving/serving-architecture-and-ann), and [Biases & Troubleshooting Playbook](./evaluation-and-serving/debugging-and-biases).
-- **Practical Tutorials**: [End-to-End Implementation](./practical-tutorials/end-to-end-implementation), [E-Commerce](./practical-tutorials/ecommerce-recommendation), [Short-Video Feed](./practical-tutorials/short-video-feed), [News & Social Feeds](./practical-tutorials/news-and-social-feed), and [Hands-On Lab: Mini Multi-Stage Recommender](./practical-tutorials/hands-on-mini-recsys).
-- **Glossary**: [Glossary of Terms](./glossary).
-- **References**: [Further Reading & Paper Index](./references).
+The first rule gives everyone the same suggestions. It's a useful **baseline**, a simple approach to compare against. It also works when we know nothing about a new visitor, a problem called [cold start](./evaluation-and-serving/cold-start-and-reranking).
 
-## References
+The next two rules **personalize** the list for Alice. Matching item details is called [content-based filtering](./fundamentals/content-based). Using patterns in people's actions is called [collaborative filtering](./fundamentals/collaborative-filtering). A shop can combine both.
 
-- Ricci, F., Rokach, L., & Shapira, B. (Eds.). *Recommender Systems Handbook*. Springer.
-- Aggarwal, C. C. (2016). *Recommender Systems: The Textbook*. Springer.
-- Covington, P., Adams, J., & Sargin, E. (2016). [Deep Neural Networks for YouTube Recommendations](https://doi.org/10.1145/2959100.2959190). *ACM RecSys 2016*.
+## How does the shop decide what to show?
+
+1. **Retrieval** finds a short list of possibilities, called **candidates**. The watch makes the list because of those shared clicks.
+2. **Ranking** gives each candidate a score and puts higher scores first. The shop's goal matters. A product people click out of curiosity may rank lower if the goal is purchases.
+3. **Re-ranking** considers the whole list. If both top spots went to nearly identical shoes, the shop might swap one for the watch to offer more variety.
+
+After the shop displays the list, Alice's actions can inform future suggestions. There's a catch. If the shop always shows shoes, Alice has many more chances to click shoes than watches. That can make the shop more and more confident in a guess it never really tested.
+
+## Where to go next
+
+1. [Make your first recommendations](./first-recommendations) by counting clicks. Change one rule and see which product gets the second spot.
+2. [Follow a request through a bigger shop](./request-walkthrough) to see how two million products become five.
+3. [Check the results](./evaluation-and-serving/evaluation-metrics) using what Alice clicked the following week.
+
+If you know a little Python, try the [runnable lab](./practical-tutorials/hands-on-mini-recsys). You can look up unfamiliar terms in the [glossary](./glossary).
+
+<details>
+<summary>Explore the technical guides</summary>
+
+- **Learning from past interactions** · [Matrix factorization](./fundamentals/matrix-factorization), [two-tower retrieval](./deep-learning/two-tower-retrieval), [click prediction](./deep-learning/ctr-ranking) and [sequential recommendation](./deep-learning/sequential-recommendation)
+- **Running a service** · [Training data](./evaluation-and-serving/feature-engineering-and-data), [fast retrieval](./evaluation-and-serving/serving-architecture-and-ann), [biases and troubleshooting](./evaluation-and-serving/debugging-and-biases)
+- **Building a system** · [Implementation guide](./practical-tutorials/end-to-end-implementation), [e-commerce](./practical-tutorials/ecommerce-recommendation), [short videos](./practical-tutorials/short-video-feed), [news and social feeds](./practical-tutorials/news-and-social-feed)
+- **Further reading** · [Papers, books and datasets](./references)
+
+</details>

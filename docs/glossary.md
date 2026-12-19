@@ -4,13 +4,26 @@ sidebar_position: 6
 
 # Glossary of Terms
 
-A quick-reference dictionary explaining common algorithms, data concepts, biases, and metrics used throughout recommendation systems.
+## First terms to know
+
+Use [Alice’s shopping exercise](./first-recommendations) to try these ideas.
+
+| Term | Meaning in the shop |
+| --- | --- |
+| User | The person receiving suggestions, here Alice. |
+| Item and catalog | One product, such as a GPS watch, is an item. All the products together form the catalog. |
+| Interaction | An action involving an item, like Alice clicking on trail socks. |
+| Feature | A fact used to make a prediction, such as a shoe’s category or price. |
+| Candidate | An item under consideration. The watch is one of four candidates. |
+| Score | A number used to order candidates. The gel earns 3 points from shared clicks. |
+| Top-K | The first K items in order. With no bonus, the Top-2 are the gel and the watch. |
+| Model and training | A model predicts outcomes such as clicks. Training uses past examples to learn how much each clue matters. |
 
 ## Pipeline & Serving Architecture
 
 - **Retrieval (Recall / Candidate Generation)**: The first stage of a recommendation funnel that rapidly narrows millions of catalog items down to a few hundred relevant candidates under strict latency budgets. See [Two-Tower Retrieval](./deep-learning/two-tower-retrieval).
 - **Coarse Ranking (Pre-Ranking)**: An optional lightweight stage between retrieval and fine ranking that prunes multi-channel recall results (e.g., 2,000 → 200) using fast models before invoking heavy neural networks.
-- **Fine Ranking**: The core scoring stage that predicts exact engagement probabilities (`pCTR`, `pCVR`, expected watch time) using rich user, item, sequence, and cross features. See [CTR & Feature-Crossing Ranking](./deep-learning/ctr-ranking).
+- **Fine ranking** uses detailed information about each candidate and the user to estimate outcomes such as [the chance of a click](./deep-learning/ctr-ranking) or expected watch time.
 - **Re-ranking**: The final stage that optimizes the **entire output list** jointly rather than scoring items independently—applying diversity (MMR/DPP), deduplication, author/category scattering, and business rules. See [Cold Start & Re-ranking](./evaluation-and-serving/cold-start-and-reranking).
 - **ANN (Approximate Nearest Neighbor)**: Vector search algorithms (such as **HNSW** and **IVF-PQ**, implemented in FAISS or Milvus) that find nearly closest item embeddings in milliseconds without scanning every item in the catalog.
 - **Feature Store**: A centralized storage and serving layer (often combining offline warehouses with low-latency online stores like Redis) that serves consistent user, item, and real-time features to both training jobs and online inference.
@@ -21,7 +34,7 @@ A quick-reference dictionary explaining common algorithms, data concepts, biases
 
 - **Explicit Feedback**: Direct user ratings or preferences (e.g., 1–5 stars, thumbs up/down). High clarity, but very sparse.
 - **Implicit Feedback**: Passive behavioral signals (clicks, views, dwell time, add-to-cart, purchases, skips). Abundant, but noisy—absence of a click does not always imply dislike.
-- **Impression**: A logged event recording that a specific item was actually displayed to a user at a given position in a request. Essential for constructing unbiased negative samples and measuring CTR.
+- **Impression** means an item appeared on screen at a particular position. Alice might scroll past it without noticing, so a missing click is weak evidence of dislike.
 - **Hard Negative**: A negative training example that looks superficially similar to positive items (e.g., an item the user saw but ignored, or an item from the same category) and forces the model to learn sharper decision boundaries.
 - **In-Batch Negatives**: A training technique for Two-Tower models where positive items from other users in the same mini-batch are reused as negative samples, avoiding expensive softmax computation over the full catalog.
 - **LogQ Correction**: Subtracting `log(P(item))` from training logits during in-batch negative sampling to prevent popular items from being over-penalized as negatives.
@@ -59,7 +72,7 @@ A quick-reference dictionary explaining common algorithms, data concepts, biases
 - **Precision@K / Recall@K**: Top-K offline accuracy metrics—Precision@K measures the share of recommended items that are relevant; Recall@K measures the share of all relevant items captured in the Top-K list. See [Evaluation Metrics](./evaluation-and-serving/evaluation-metrics).
 - **NDCG@K (Normalized Discounted Cumulative Gain)**: Position-aware ranking metric that rewards placing highly relevant items near the top of a Top-K list.
 - **MRR (Mean Reciprocal Rank)**: Average of `1 / rank` of the *first* relevant item across users.
-- **AUC / GAUC**: Global ROC-AUC measures pairwise ranking across all samples; **GAUC (Group AUC)** computes AUC per user and takes a weighted average, aligning much closer with online feed CTR.
-- **LogLoss (Binary Cross-Entropy)**: Measures how well predicted probabilities are calibrated to true outcome rates.
+- **AUC** measures how often a clicked item outranks an unclicked one among displayed items, giving half credit for ties. **GAUC** computes AUC for each group, often one per user, then averages the results.
+- **Log loss (binary cross-entropy)** measures the cost of prediction errors. Confident mistakes cost more. Lower is better.
 - **Catalog Coverage & ILD**: Beyond-accuracy ecosystem metrics measuring what fraction of catalog items receive impressions (**Coverage**) and how varied items are within a single recommendation list (**Intra-List Diversity**).
 - **A/B Test & A/A Test**: Randomized online experiments comparing a treatment algorithm against a control baseline on live traffic (**A/B**), or comparing two identical variants to validate traffic splitting and logging accuracy (**A/A**).

@@ -1,0 +1,73 @@
+---
+sidebar_position: 1.25
+---
+
+import RankingDemo from '@site/src/components/RankingDemo';
+
+# Haz tus primeras recomendaciones
+
+Una tienda de deportes tiene espacio para sugerirle **dos productos** a Alice. Tu objetivo es predecir en qué productos hará clic por primera vez la semana que viene. ¿Puedes hacerlo con solo unos pocos clics del pasado?
+
+## 1. Busca candidatos
+
+Estos son los registros de la tienda hasta hoy. Contamos cada producto una sola vez por persona.
+
+| Persona | Productos en los que hizo clic |
+| --- | --- |
+| Alice | Zapatillas Pro, calcetines de trail |
+| Bob | Zapatillas Pro, zapatillas Lite, chaleco de hidratación, gel energético |
+| Carol | Zapatillas Pro, calcetines de trail, reloj GPS, gel energético |
+| Erin | Esterilla de yoga, mancuernas |
+
+Tanto Bob como Carol hicieron clic en algún producto que también consultó Alice. Reúne los demás productos en los que hicieron clic, elimina los duplicados y excluye los productos en los que Alice ya hizo clic. Quedan cuatro **candidatos**.
+
+La esterilla de yoga quedó fuera. Erin no tenía ningún clic en común con Alice, así que este método no permite descubrir la esterilla para ella.
+
+## 2. Asigna puntos a cada candidato
+
+Cuenta cuántos productos tiene cada persona en común con Alice. **Bob coincide en uno** (las zapatillas Pro) y **Carol en dos** (las zapatillas Pro y los calcetines de trail).
+
+Cada persona aporta esa cantidad de puntos a cada candidato en el que hizo clic. Por ejemplo, Bob y Carol hicieron clic en el gel energético, así que recibe **1 + 2 = 3 puntos**. Solo Bob hizo clic en el chaleco de hidratación, que recibe **1 punto**.
+
+**Haz la prueba.** ¿Cuántos puntos reciben el reloj GPS y las zapatillas Lite? ¿Qué dos productos mostrarías?
+
+<details>
+<summary>Comprueba tu respuesta</summary>
+
+El reloj recibe **2** puntos de Carol. Las zapatillas Lite reciben **1** de Bob. El gel energético (3) y el reloj GPS (2) ocupan los dos espacios. Esta es una forma sencilla de [filtrado colaborativo](./fundamentals/collaborative-filtering).
+
+</details>
+
+## 3. Cambia una regla
+
+Alice ha mirado zapatillas. ¿Qué ocurre si damos puntos extra a los productos de una categoría en la que ya hizo clic? Solo las zapatillas Lite cumplen el requisito. Es una pista [basada en el contenido](./fundamentals/content-based).
+
+Prueba con **1** punto extra y luego con **2**. Observa qué ocurre con el segundo lugar. En caso de empate, mantenemos el orden original.
+
+<RankingDemo
+  gel="Gel energético"
+  watch="Reloj GPS"
+  shoes="Zapatillas Lite"
+  vest="Chaleco de hidratación"
+  bonus="Puntos extra por coincidir en la categoría"
+  result="Las dos recomendaciones para Alice"
+/>
+
+Con 1 punto extra, las zapatillas Lite empatan a 2 con el reloj y se quedan detrás. Con 2 puntos extra, llegan a 3 y desplazan al reloj. **Los clics siguen siendo los mismos. Hemos cambiado el peso que damos a una pista.**
+
+Estos puntos solo sirven para ordenar los productos. Una puntuación de 3 no equivale a un 3 % de probabilidad de clic. En este caso elegimos la regla a mano. Un modelo de aprendizaje automático puede aprender qué peso dar a cada pista practicando con ejemplos de recomendaciones anteriores y sus resultados. Ese proceso se llama **entrenamiento**.
+
+## 4. Comprueba los resultados con los clics de la semana siguiente
+
+Imagina que probamos ambas reglas con registros antiguos. Hasta ahora hemos mantenido ocultos los clics de la semana siguiente para evitar usar las respuestas por accidente al hacer las predicciones.
+
+Alice acabó haciendo clic en el **gel energético, el reloj GPS y el chaleco de hidratación**.
+
+| Puntos extra | Primeras dos sugerencias | Aciertos |
+| --- | --- | --- |
+| 0 | Gel energético, reloj GPS | 2 de 2 |
+| 2 | Gel energético, zapatillas Lite | 1 de 2 |
+
+En el caso de Alice, los puntos extra dejaron fuera un producto en el que luego hizo clic. El comportamiento de una sola persona no basta para elegir una regla para toda la tienda. Además, los registros no nos dicen en qué habría hecho clic si le hubiéramos mostrado una lista distinta.
+
+Ahora puedes [seguir una solicitud en una tienda con dos millones de productos](./request-walkthrough) o [aprender a comparar las dos listas](./evaluation-and-serving/evaluation-metrics). El [laboratorio de Python](./practical-tutorials/hands-on-mini-recsys) usa los mismos clientes con un catálogo más amplio y una regla de puntuación diferente.

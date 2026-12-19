@@ -4,18 +4,31 @@ sidebar_position: 1
 
 # Collaborative Filtering
 
-**Collaborative Filtering (CF)** makes predictions based purely on historical user–item interactions, without requiring explicit item metadata. The core assumption is that users who agreed in the past will agree in the future, and items interacted with by similar users are related.
+Why recommend energy gel to someone who clicked on running shoes? **Collaborative filtering (CF)** finds patterns in what people do. Here are four products from [Alice’s shopping example](../first-recommendations). A `1` marks a click. A dash means we have no click on record. Alice may never have seen the gel.
 
-## Neighborhood-Based Methods
+| Shopper | Pro shoes | Trail socks | Energy gel | GPS watch |
+| --- | --- | --- | --- | --- |
+| Alice | 1 | 1 | – | – |
+| Bob | 1 | – | 1 | – |
+| Carol | 1 | 1 | 1 | 1 |
 
-Neighborhood methods compute similarities directly from the user–item interaction matrix `R`, where `R[u, i]` represents user `u`'s feedback on item `i`.
+- **Compare rows to find similar shoppers (UserCF).** Carol clicked both products Alice clicked. What else did Carol click? The gel and the watch are both candidates for Alice.
+- **Compare columns to find related products (ItemCF).** Of the three people who clicked the Pro shoes, two also clicked the gel and only one clicked the watch. The gel has a stronger link to the shoes by this count.
+
+These patterns work across product categories. What if nobody has clicked a new pair of shoes yet? [Content-based filtering](./content-based) can use the product description.
+
+## How the scores work (optional)
+
+The table is an **interaction matrix** `R`. In the formulas below, `R[u, i]` is 1 for a recorded click and 0 otherwise. Read `sim` as “how similar” and `Σ` as “add up.”
 
 ### User-Based CF (UserCF)
 
-UserCF finds users whose interaction histories resemble the target user `u`, then recommends items liked by those neighbors that `u` has not seen yet.
+Find shoppers with histories similar to user `u`. These are the neighbors `N(u)`. For each neighbor `v` who clicked product `i`, add their similarity to `u`.
+
+Count the products each neighbor has in common with Alice. Bob contributes 1 point and Carol contributes 2 to the gel, giving `1 + 2 = 3`. Only Carol contributes to the watch, giving `2`.
 
 ```text
-score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]  /  Σ_{v ∈ N(u)} |sim(u, v)|
+score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]
 ```
 
 - **Strengths**: Surfaces serendipitous, socially aligned items (well suited for news or social feeds).
@@ -23,13 +36,13 @@ score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]  /  Σ_{v ∈ N(u)} |sim(u, v
 
 ### Item-Based CF (ItemCF)
 
-ItemCF computes similarity between pairs of items based on overlapping users, then recommends items similar to what the target user already interacted with.
+Add the similarity between candidate `i` and each product `j` in the shopper’s click history `H(u)`.
 
 ```text
-score(u, i) = Σ_{j ∈ H(u)} sim(i, j) · R[u, j]  /  Σ_{j ∈ H(u)} |sim(i, j)|
+score(u, i) = Σ_{j ∈ H(u)} sim(i, j)
 ```
 
-where `H(u)` is the set of items in user `u`'s history.
+For example, counting shared shoppers gives the gel `2 + 1 = 3` points from the shoes and socks, and the watch `1 + 1 = 2`. The measures below adjust how much each match counts.
 
 - **Strengths**: Item relationships are more stable over time than user preferences, making offline precomputation and online lookup fast and explainable ("Because you watched X").
 - **Limitations**: Tends to favor popular items and can narrow recommendations around a user's existing niche.
@@ -62,6 +75,8 @@ def build_item_similarity(user_histories: dict[str, set[str]]) -> dict[str, dict
     co_counts = defaultdict(lambda: defaultdict(float))
 
     for items in user_histories.values():
+        if not items:
+            continue
         # IUF penalty for very active users
         weight = 1.0 / math.log(1.0 + len(items))
         for i in items:

@@ -4,18 +4,31 @@ sidebar_position: 1
 
 # Filtrage collaboratif
 
-Le **filtrage collaboratif (*Collaborative Filtering*, CF)** effectue des prédictions uniquement à partir des interactions historiques utilisateur–élément, sans nécessiter de métadonnées explicites sur les éléments. L'hypothèse fondamentale est que les utilisateurs qui partageaient les mêmes goûts par le passé continueront à s'accorder à l'avenir, et que les éléments consultés par des utilisateurs similaires sont liés.
+Pourquoi proposer un gel énergétique à quelqu’un qui a cliqué sur des chaussures de course ? Le **filtrage collaboratif (CF)** repère des habitudes communes. Voici quatre produits de [l’exemple d’Alice](../first-recommendations). Un `1` indique un clic et un tiret signifie qu’aucun clic n’a été enregistré. Alice n’a peut-être jamais vu le gel.
 
-## Méthodes basées sur le voisinage
+| Client | Chaussures Pro | Chaussettes de trail | Gel énergétique | Montre GPS |
+| --- | --- | --- | --- | --- |
+| Alice | 1 | 1 | – | – |
+| Bob | 1 | – | 1 | – |
+| Carol | 1 | 1 | 1 | 1 |
 
-Les méthodes par voisinage calculent directement des similarités à partir de la matrice d'interactions utilisateur–élément `R`, où `R[u, i]` représente le retour de l'utilisateur `u` sur l'élément `i`.
+- **Comparez les lignes pour trouver des clients aux goûts proches (UserCF).** Carol a cliqué sur les deux produits qu’Alice a consultés. Sur quoi d’autre a-t-elle cliqué ? Le gel et la montre sont deux produits à proposer à Alice.
+- **Comparez les colonnes pour trouver des produits liés (ItemCF).** Sur les trois personnes qui ont cliqué sur les chaussures Pro, deux ont aussi cliqué sur le gel et une seule sur la montre. D’après ce décompte, le gel est plus étroitement lié aux chaussures.
+
+On peut ainsi relier des produits de catégories différentes. Et si personne n’a encore cliqué sur une nouvelle paire de chaussures ? Le [filtrage basé sur le contenu](./content-based) peut utiliser la description du produit.
+
+## Calcul des scores (facultatif)
+
+Ce tableau est une **matrice d’interactions** `R`. Dans les formules, `R[u, i]` vaut 1 si un clic a été enregistré et 0 sinon. `sim` mesure la ressemblance et `Σ` indique une somme.
 
 ### CF basé sur les utilisateurs (UserCF)
 
-UserCF recherche les utilisateurs dont l'historique d'interactions ressemble à celui de l'utilisateur cible `u`, puis recommande les éléments appréciés par ces voisins que `u` n'a pas encore vus.
+Pour chaque voisin de `u` dans le groupe `N(u)` qui a cliqué sur le produit `i`, ajoutez son degré de ressemblance avec `u`.
+
+Comptez les produits que chaque voisin a en commun avec Alice. Bob apporte 1 point au gel et Carol lui en apporte 2, soit `1 + 2 = 3`. Seule Carol contribue au score de la montre, qui vaut donc `2`.
 
 ```text
-score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]  /  Σ_{v ∈ N(u)} |sim(u, v)|
+score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]
 ```
 
 - **Points forts** : fait émerger des éléments inattendus (*sérendipité*) et socialement pertinents (bien adapté aux actualités ou aux flux sociaux).
@@ -23,13 +36,13 @@ score(u, i) = Σ_{v ∈ N(u)} sim(u, v) · R[v, i]  /  Σ_{v ∈ N(u)} |sim(u, v
 
 ### CF basé sur les éléments (ItemCF)
 
-ItemCF calcule la similarité entre paires d'éléments en fonction des utilisateurs en commun, puis recommande des éléments similaires à ceux avec lesquels l'utilisateur cible a déjà interagi.
+Additionnez les degrés de ressemblance entre le produit candidat `i` et chaque produit `j` de l’historique de clics `H(u)`.
 
 ```text
-score(u, i) = Σ_{j ∈ H(u)} sim(i, j) · R[u, j]  /  Σ_{j ∈ H(u)} |sim(i, j)|
+score(u, i) = Σ_{j ∈ H(u)} sim(i, j)
 ```
 
-où `H(u)` désigne l'ensemble des éléments dans l'historique de l'utilisateur `u`.
+En comptant les clients en commun avec les chaussures puis avec les chaussettes, le gel obtient `2 + 1 = 3` points et la montre `1 + 1 = 2`. Les mesures suivantes ajustent le poids de chaque correspondance.
 
 - **Points forts** : les relations entre éléments sont plus stables dans le temps que les préférences utilisateur, ce qui rend le précalcul hors ligne et la recherche en ligne rapides et explicables (« Parce que vous avez regardé X »).
 - **Limites** : tend à favoriser les éléments populaires et peut enfermer les recommandations dans la niche existante d'un utilisateur.
@@ -62,6 +75,8 @@ def build_item_similarity(user_histories: dict[str, set[str]]) -> dict[str, dict
     co_counts = defaultdict(lambda: defaultdict(float))
 
     for items in user_histories.values():
+        if not items:
+            continue
         # Pénalité IUF pour les utilisateurs très actifs
         weight = 1.0 / math.log(1.0 + len(items))
         for i in items:

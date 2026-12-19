@@ -2,101 +2,88 @@
 sidebar_position: 1.5
 ---
 
-# Comment fonctionne une requête de recommandation (étape par étape)
+# Comment fonctionne une requête de recommandation ?
 
-Pour rendre le [pipeline multi-étapes](./intro) concret, suivons **une seule requête** depuis l'instant où un utilisateur ouvre l'application jusqu'à l'affichage des éléments classés à l'écran — puis son retour dans le jeu de données d'entraînement.
+Alice ouvre une application de shopping. Un lot de chaussettes arrive **quatrième** au classement par score, mais apparaît en **deuxième** position à l’écran. Pourquoi ?
 
-## Le scénario
+Imaginez une boutique bien plus grande que celle du [premier exercice](./first-recommendations). Dans cette boutique, Alice n’a consulté que des chaussures de piste, des chaussettes de trail et un article sur l’alimentation pendant un marathon. L’application demande à la boutique de choisir, parmi deux millions de produits, cinq articles qu’Alice n’a pas encore vus. C’est une **requête de recommandation**.
 
-- **Utilisatrice** : Alice (`u_42`), une utilisatrice existante qui a récemment cliqué sur des chaussures de course, des chaussettes de trail et un article sur la nutrition pour le marathon.
-- **Contexte** : Fil d'accueil de l'application mobile, vendredi à `20:05`, iOS, Wi-Fi.
-- **Catalogue** : `2 000 000` d'éléments actifs.
-- **Budget de latence** : `100 ms` de bout en bout.
+## Comment passer de deux millions de produits à cinq ?
 
-## Chronologie de la requête de bout en bout
+La boutique vise un délai de réponse d’un dixième de seconde (100 millisecondes). Elle commence par repérer des produits prometteurs, les **candidats**, et réserve les calculs les plus coûteux à une petite partie d’entre eux. Les temps de cet exemple sont mesurés depuis l’envoi de la requête.
 
-```text
-t =   0 ms │ Le client envoie GET /recommend?user_id=u_42&scene=home_feed
-           ▼
-t =   8 ms │ 1. Récupération des caractéristiques (Redis / Online Feature Store)
-           │    - Profil utilisateur : age_bucket=25-34, city=Seattle
-           │    - Clics temps réel (20 derniers) : [shoe_101, sock_88, gel_19, ...]
-           │    - Filtre de Bloom vus/achetés : 450 éléments récemment vus
-           ▼
-t =  28 ms │ 2. Récupération multi-canaux (en parallèle, 2 M -> 600 candidats)
-           │    - Canal A (ItemCF) :          200 éléments similaires aux clics récents
-           │    - Canal B (Two-Tower ANN) :   250 éléments via recherche vectorielle HNSW
-           │    - Canal C (Tendances/Frais) : 150 éléments populaires + démarrage à froid
-           │    - Fusion, déduplication, retrait vus/épuisés -> 420 candidats
-           ▼
-t =  40 ms │ 3. Pré-classement (modèle léger optionnel, 420 -> 100)
-           │    - Produit scalaire rapide / petit MLP éliminant les candidats faibles
-           ▼
-t =  72 ms │ 4. Classement fin (DeepFM / DIN + multi-tâches, 100 -> 100 scorés)
-           │    - Récupération des caractéristiques élément + croisement avec l'historique
-           │    - Prédiction de pCTR, pCVR et temps de consultation attendu par élément
-           ▼
-t =  86 ms │ 5. Reclassement et règles métier (100 -> Top-5 affiché)
-           │    - Combinaison des scores multi-tâches -> diversité MMR -> plafond marque/créateur
-           │    - Injection d'1 élément frais d'exploration en position n° 4
-           ▼
-t =  95 ms │ 6. Réponse renvoyée au client + journal d'impression asynchrone vers Kafka
-```
-
-## Exemple concret détaillé (au cœur du classement et du reclassement)
-
-Supposons qu'après la récupération et le pré-classement, le modèle de classement fin évalue les meilleurs candidats avec un score d'utilité combiné :
-
-```text
-Score = 1.0 · pCTR + 4.0 · pCVR
-```
-
-| ID élément | Titre | Catégorie | Marque | pCTR | pCVR | Score brut |
-| --- | --- | --- | --- | --- | --- | --- |
-| `i_10` | Carbon Trail Runner Pro | Chaussures de course | Marque A | 0,14 | 0,030 | **0,260** |
-| `i_11` | Carbon Trail Runner Lite | Chaussures de course | Marque A | 0,13 | 0,028 | **0,242** |
-| `i_12` | Road Marathon Shoe X | Chaussures de course | Marque A | 0,12 | 0,025 | **0,220** |
-| `i_25` | Merino Trail Socks (lot de 3) | Accessoires | Marque B | 0,11 | 0,024 | **0,206** |
-| `i_40` | GPS Running Watch S3 | Objets connectés | Marque C | 0,09 | 0,022 | **0,178** |
-| `i_99` | New Electrolyte Gel Pack *(nouveau)* | Nutrition | Marque D | 0,05 | 0,010 | **0,090** |
-
-### Que se passe-t-il SANS reclassement ?
-
-Un tri strict par `Score brut` produit :
-`[i_10, i_11, i_12, i_25, i_40]`
-
-- Les positions 1 à 3 affichent **trois chaussures de course quasi identiques de la même marque (Marque A)**.
-- Si Alice n'est pas prête à acheter des chaussures à cet instant, tout le premier écran paraît répétitif et gâché.
-- Le nouvel élément `i_99` ne reçoit aucune exposition et reste bloqué en démarrage à froid.
-
-### Que se passe-t-il AVEC reclassement ?
-
-En appliquant trois règles simples de reclassement :
-1. **Dispersion de marque** : au plus 1 élément par marque dans les 3 premières positions.
-2. **Diversité MMR** : pénaliser les éléments appartenant à la même catégorie que ceux déjà sélectionnés.
-3. **Exploration démarrage à froid** : réserver la position n° 4 à un élément frais pertinent (`i_99`).
-
-Le Top-5 final servi devient :
-
-| Position | ID élément | Raison du placement |
+| Temps écoulé | Étape | Ce que fait le système |
 | --- | --- | --- |
-| **1** | `i_10` (Carbon Trail Runner Pro) | Meilleur score combiné (`0,260`) |
-| **2** | `i_25` (Merino Trail Socks) | Score élevé (`0,206`) + catégorie et marque différentes (`i_11`, `i_12` différés) |
-| **3** | `i_40` (GPS Running Watch S3) | Catégorie complémentaire + forte valeur de conversion |
-| **4** | `i_99` (New Electrolyte Gel Pack) | Exploration ciblée de démarrage à froid en lien avec le clic nutrition d'Alice |
-| **5** | `i_11` (Carbon Trail Runner Lite) | Solide seconde option de chaussure placée après la fenêtre de diversité |
+| 8 ms | Collecte d’indices | Il consulte les clics et achats récents d’Alice. |
+| 28 ms | Recherche de candidats | Il réunit 600 suggestions. Une fois les doublons, les produits déjà vus et les articles épuisés retirés, il reste 420 candidats. |
+| 40 ms | Préclassement | Une estimation rapide réduit la liste à 100 produits. Une petite boutique pourrait sauter cette étape. |
+| 72 ms | Classement fin | Il estime les probabilités de clic et d’achat pour chacun des 100 produits et les trie par score. |
+| 86 ms | Reclassement | Il choisit cinq articles qui se complètent. |
+| 95 ms | Réponse | Il envoie la liste ordonnée à l’application. |
 
-## Fermer la boucle de rétroaction
+<details>
+<summary>D’où viennent les 600 suggestions ?</summary>
 
-La requête ne s'arrête **pas** une fois l'écran affiché :
+Le système lance trois recherches en parallèle.
 
-1. **Journal d'impressions** : le serveur journalise `(request_id, user_id=u_42, shown_items=[i_10, i_25, i_40, i_99, i_11], positions=[1..5], model_version="ranker_v14", features_snapshot)`.
-2. **Journal d'actions** : Alice fait défiler `i_10` sans cliquer, clique sur `i_25` (les chaussettes) et l'achète 2 minutes plus tard.
-3. **Mise à jour des caractéristiques temps réel (quelques secondes)** : un job de streaming (par ex. Kafka + Flink) ajoute `i_25` à la liste des clics récents d'Alice dans Redis ainsi qu'à son filtre d'achats — ainsi, dès son prochain rafraîchissement, elle cesse immédiatement de voir exactement les mêmes chaussettes et découvre des accessoires complémentaires.
-4. **Jointure des données d'entraînement (quelques heures / quotidienne)** : un pipeline hors ligne joint les journaux d'impressions aux journaux de clics/achats via `request_id` afin de construire des lignes d'entraînement étiquetées (`i_25` = clic + achat positif ; `i_10`, `i_40` = impressions négatives) pour le réentraînement du lendemain.
+- Le [filtrage collaboratif par article](./fundamentals/collaborative-filtering) repère 200 produits sur lesquels cliquent souvent les personnes qui ont consulté les mêmes articles qu’Alice.
+- Un [modèle à deux tours](./deep-learning/two-tower-retrieval) représente les centres d’intérêt d’Alice et chaque produit par des listes de nombres. Une recherche rapide repère 250 correspondances proches.
+- La boutique propose 150 articles populaires ou nouveaux, dont un gel énergétique tout juste lancé qui a encore reçu très peu de clics.
 
-## Points clés à retenir
+Si les chaussettes ne figurent pas parmi les 420 candidats, même le meilleur modèle de classement ne pourra pas les placer en deuxième position. Il ne peut évaluer que les produits qui lui parviennent.
 
-- **Aucun modèle unique ne fait tout** : la récupération optimise la *vitesse et la couverture*, le classement fin optimise des *probabilités calibrées* et le reclassement optimise *l'expérience utilisateur et les contraintes métier*.
-- **L'état circule en boucle** : les journaux de serving d'aujourd'hui deviennent les étiquettes d'entraînement de demain — c'est pourquoi une journalisation propre et une [ingénierie des caractéristiques sans fuite de données](./evaluation-and-serving/feature-engineering-and-data) comptent tout autant que l'architecture du modèle.
-- **Étapes suivantes** : approfondissez avec [Ingénierie des caractéristiques et échantillonnage](./evaluation-and-serving/feature-engineering-and-data), [Serving en ligne et recherche ANN](./evaluation-and-serving/serving-architecture-and-ann), ou exécutez une mini version complète de ce pipeline dans [Atelier pratique : mini système de recommandation multi-étapes](./practical-tutorials/hands-on-mini-recsys).
+</details>
+
+## Pourquoi les chaussettes arrivent-elles quatrièmes au classement ?
+
+Supposons que la boutique attribue un point par clic et quatre points supplémentaires si le clic aboutit à un achat. Elle donne ainsi plus de poids aux achats. Un **modèle** s’appuie sur les comportements observés lors de visites passées pour estimer la probabilité de chaque action.
+
+Voici les six meilleurs scores. Les deux pourcentages indiquent ce qui pourrait se passer chaque fois que le produit apparaît à l’écran.
+
+| Produit | Marque | Clic | Clic puis achat | Score |
+| --- | --- | --- | --- | --- |
+| Chaussures Pro | A | 14 % | 3 % | 0,260 |
+| Chaussures Lite | A | 13 % | 2,8 % | 0,242 |
+| Chaussures de course sur route | A | 12 % | 2,5 % | 0,220 |
+| Chaussettes en mérinos | B | 11 % | 2,4 % | **0,206** |
+| Montre GPS | C | 9 % | 2,2 % | 0,178 |
+| Nouveau gel énergétique | D | 5 % | 1 % | 0,090 |
+
+Pour les chaussettes, on prévoit **0,11 + 4 × 0,024 = 0,206** point en moyenne par affichage. Le score sert à classer les articles. La probabilité d’achat estimée reste de 2,4 %.
+
+<details>
+<summary>Quel est le rapport avec les taux CTR et CVR ?</summary>
+
+Imaginons que les chaussettes s’affichent 1 000 fois dans des circonstances similaires. Le modèle prévoit environ 110 clics, dont 24 aboutiront à un achat.
+
+- Le taux de clics prévu (`pCTR`) est de 110 sur 1 000, soit 11 %.
+- Le taux de conversion prévu **parmi les clics** (`pCVR`) est de 24 sur 110, soit environ 21,8 %.
+- La probabilité estimée d’un clic suivi d’un achat **par affichage** (`pCTCVR`) est de 24 sur 1 000, soit 2,4 %.
+
+On a donc `pCTCVR = pCTR × pCVR`. La boutique utilise la formule `score = pCTR + 4 × pCTCVR`.
+
+</details>
+
+## Pourquoi les chaussettes s’affichent-elles en deuxième position ?
+
+Avec les cinq meilleurs scores, les trois premières places reviendraient à des chaussures de la marque A. Le **reclassement** permet de tenir compte des articles déjà choisis.
+
+1. Pour les trois premières places, on suit l’ordre des scores en sautant les marques déjà retenues. On obtient **chaussures Pro → chaussettes en mérinos → montre GPS**.
+2. On réserve la quatrième place à la nouveauté la mieux classée qui correspond aux centres d’intérêt d’Alice. Le **gel énergétique** a un lien avec son article sur la nutrition. Donner sa chance à un produit encore peu connu, c’est ce qu’on appelle l’**exploration**.
+3. La dernière place revient au meilleur score restant, celui des **chaussures Lite**. La limite par marque ne concernait que les trois premières places.
+
+Les chaussettes remontent parce que les chaussures Lite et les chaussures de course sur route sont de la même marque que les Pro. Leur score reste de 0,206.
+
+## Que peut apprendre l’application du comportement d’Alice ?
+
+Seuls les trois premiers articles apparaissent à l’écran. Chaque affichage d’un article compte pour une **impression**. Alice clique sur les chaussettes et les achète deux minutes plus tard.
+
+| Produit | Ce que l’application a observé |
+| --- | --- |
+| Chaussures Pro et montre GPS | Les articles se sont affichés sans recevoir de clic. On ignore pourquoi. |
+| Chaussettes en mérinos | Après l’affichage, Alice a cliqué puis acheté les chaussettes. |
+| Gel énergétique et chaussures Lite | L’application a reçu ces articles, mais ils ne sont jamais apparus à l’écran. On les exclut du décompte des impressions sans clic. |
+
+Au prochain rafraîchissement, la boutique pourra masquer ces chaussettes grâce à l’historique des achats mis à jour. Plus tard, elle pourra relier les impressions aux clics et aux achats à l’aide des identifiants de requête et de produit. Ces exemples servent à entraîner le modèle pour améliorer ses prévisions lors des prochaines visites.
+
+Pour découvrir comment le système sélectionne les candidats, commencez par le [filtrage collaboratif](./fundamentals/collaborative-filtering). Pour aller plus loin, explorez les [données d’entraînement](./evaluation-and-serving/feature-engineering-and-data), la [recherche rapide](./evaluation-and-serving/serving-architecture-and-ann) ou l’[atelier Python](./practical-tutorials/hands-on-mini-recsys).

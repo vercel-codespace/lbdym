@@ -51,3 +51,8 @@
   -webkit-box-orient: initial;
   overflow-wrap: break-word;
 }
+
+/* Allow longer translations to wrap inside the mobile footer. */
+.footer__link-item {
+  max-width: 100%;
+}

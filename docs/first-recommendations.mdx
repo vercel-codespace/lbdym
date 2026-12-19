@@ -1,0 +1,73 @@
+---
+sidebar_position: 1.25
+---
+
+import RankingDemo from '@site/src/components/RankingDemo';
+
+# Make your first recommendations
+
+A sports shop has room to suggest **two products** to Alice. Your goal is to predict which products she'll click for the first time next week. Can you do it with just a few past clicks?
+
+## 1. Find candidates
+
+Here are the shop's records up to today. We count each product once per shopper.
+
+| Shopper | Products clicked |
+| --- | --- |
+| Alice | Pro shoes, trail socks |
+| Bob | Pro shoes, Lite shoes, water vest, energy gel |
+| Carol | Pro shoes, trail socks, GPS watch, energy gel |
+| Erin | Yoga mat, dumbbells |
+
+Bob and Carol both clicked something Alice clicked. Take the other products they clicked, remove duplicates and leave out anything Alice already clicked. That gives us four **candidates** to consider.
+
+The yoga mat never made the list. Erin had no clicks in common with Alice, so this method has no way to discover it for her.
+
+## 2. Give each candidate points
+
+Count how many products each shopper has in common with Alice. **Bob shares one** (Pro shoes) and **Carol shares two** (Pro shoes and trail socks).
+
+Each shopper contributes that many points to every candidate they clicked. For example, Bob and Carol both clicked the energy gel, so it gets **1 + 2 = 3 points**. Only Bob clicked the water vest, so it gets **1 point**.
+
+**Try it yourself.** How many points do the GPS watch and Lite shoes get? Which two products would you show?
+
+<details>
+<summary>Check your answer</summary>
+
+The watch gets **2** from Carol. The Lite shoes get **1** from Bob. The energy gel (3) and the GPS watch (2) take the two spots. This is a simple form of [collaborative filtering](./fundamentals/collaborative-filtering).
+
+</details>
+
+## 3. Change one rule
+
+Alice looked at shoes. What if we give extra points to products in a category she's already clicked? Only the Lite shoes qualify. That's a [content-based](./fundamentals/content-based) clue.
+
+Try **1** extra point and then **2**. Watch what happens to second place. When scores tie, keep the original order.
+
+<RankingDemo
+  gel="Energy gel"
+  watch="GPS watch"
+  shoes="Lite shoes"
+  vest="Water vest"
+  bonus="Extra points for a category match"
+  result="Alice’s two recommendations"
+/>
+
+With 1 extra point, the Lite shoes tie the watch at 2 and stay behind it. With 2 extra points, the shoes reach 3 and displace the watch. **The clicks stayed the same. We changed how much one clue counts.**
+
+These points only tell us how to order products. A score of 3 doesn't mean a 3% chance of a click. We chose the rule by hand. A machine learning model can learn how much weight to give each clue by practicing on examples of past recommendations and their outcomes. That process is called **training**.
+
+## 4. Check against next week's clicks
+
+Imagine we're testing both rules using old records. Until now, we've kept the following week's clicks hidden so we couldn't accidentally use the answers to make our predictions.
+
+Alice went on to click **energy gel, a GPS watch and a water vest**.
+
+| Extra points | Our first two picks | Correct guesses |
+| --- | --- | --- |
+| 0 | Energy gel, GPS watch | 2 out of 2 |
+| 2 | Energy gel, Lite shoes | 1 out of 2 |
+
+For Alice, the bonus pushed out a product she later clicked. One shopper is too little evidence to choose a rule for the whole shop. And the records can't tell us what she would have clicked if we'd shown her a different list.
+
+Next, [follow one request through a shop with two million products](./request-walkthrough), or [learn how to compare the two lists](./evaluation-and-serving/evaluation-metrics). The [Python lab](./practical-tutorials/hands-on-mini-recsys) reuses these shoppers with a larger catalog and a different scoring rule.

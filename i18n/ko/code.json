@@ -3,10 +3,10 @@
     "message": "추천 알고리즘 문서"
   },
   "homepage.hero.tagline": {
-    "message": "현대 추천 시스템 알고리즘 실전 가이드"
+    "message": "앱은 나에게 무엇을 추천할지 어떻게 정할까요?"
   },
   "homepage.hero.startReading": {
-    "message": "읽기 시작하기"
+    "message": "기초부터 시작하기"
   },
   "homepage.meta.title": {
     "message": "추천 알고리즘 문서"
@@ -14,23 +14,23 @@
   "homepage.meta.description": {
     "message": "추천 알고리즘, 리트리벌, 랭킹, 시퀀셜 모델링 및 평가에 관한 기술 문서입니다."
   },
-  "homepage.features.foundations.title": {
-    "message": "고전 기초 알고리즘"
+  "homepage.features.exercise.title": {
+    "message": "상품 두 개 골라 보기"
   },
-  "homepage.features.foundations.description": {
-    "message": "협업 필터링, 콘텐츠 기반 필터링, 행렬 분해(SVD, ALS, BPR)의 수학적 원리와 실무 트레이드오프를 명확히 이해합니다."
+  "homepage.features.exercise.description": {
+    "message": "몇 건의 클릭 기록으로 Alice에게 러닝 용품을 추천해 보세요. 규칙 하나를 바꾸면 순위가 어떻게 달라질까요?"
   },
-  "homepage.features.deepLearning.title": {
-    "message": "딥러닝 리트리벌 & 랭킹"
+  "homepage.features.walkthrough.title": {
+    "message": "200만 개에서 5개로"
   },
-  "homepage.features.deepLearning.description": {
-    "message": "투타워 ANN 리트리벌, 피처 교차 CTR 모델(FM, DeepFM, DCN), 그리고 DIN·SASRec 같은 시퀀셜 어텐션 아키텍처를 탐구합니다."
+  "homepage.features.walkthrough.description": {
+    "message": "더 큰 매장에서 추천 요청을 처리하는 과정을 따라가 보세요. 점수가 4위인 양말이 화면에서 두 번째로 나오는 이유를 알아봅니다."
   },
   "homepage.features.evaluation.title": {
-    "message": "평가 및 프로덕션"
+    "message": "추천이 도움이 됐을까요?"
   },
   "homepage.features.evaluation.description": {
-    "message": "Recall@K, NDCG, GAUC 및 온라인 A/B 테스트로 성능을 측정하고, 콜드 스타트와 리스트 단위 다양성 리랭킹(MMR, DPP) 문제를 해결합니다."
+    "message": "추천한 상품과 Alice가 그다음 주에 클릭한 상품을 비교합니다. 클릭 기록으로 알 수 있는 것과 그 한계를 살펴보세요."
   },
   "theme.ErrorPageContent.title": {
     "message": "페이지에 오류가 발생하였습니다.",

@@ -2,101 +2,88 @@
 sidebar_position: 1.5
 ---
 
-# How a Recommendation Request Works (Step-by-Step)
+# How a recommendation request works
 
-To make the [multi-stage pipeline](./intro) concrete, let us trace **one single request** from the moment a user opens an app to the moment ranked items appear on screen—and finally back into the training dataset.
+Alice opens a shopping app. A pack of socks comes **fourth** when the app scores products, yet Alice sees it **second**. Why?
 
-## The Scenario
+Imagine a larger store than the one in the [first exercise](./first-recommendations). In this store, Alice has only looked at a pair of track shoes, some trail socks and an article about marathon nutrition. The app asks the store to pick five products she hasn't seen yet from a catalog of two million. That's one **recommendation request**.
 
-- **User**: Alice (`u_42`), an existing user who recently clicked running shoes, trail-running socks, and a marathon nutrition article.
-- **Context**: Mobile app home feed, Friday at `20:05`, iOS, Wi-Fi.
-- **Catalog**: `2,000,000` active items.
-- **Latency Budget**: `100 ms` end-to-end.
+## How do two million products become five?
 
-## End-to-End Request Timeline
+The store aims to respond in a tenth of a second (100 milliseconds). In this example, it saves the most expensive calculations for a short list of products called **candidates**. The times below show how long it's been since the app sent the request.
 
-```text
-t =   0 ms │ Client sends GET /recommend?user_id=u_42&scene=home_feed
-           ▼
-t =   8 ms │ 1. Feature Fetch (Redis / Online Feature Store)
-           │    - User profile: age_bucket=25-34, city=Seattle
-           │    - Real-time clicks (last 20): [shoe_101, sock_88, gel_19, ...]
-           │    - Seen/purchased bloom filter: 450 recently seen items
-           ▼
-t =  28 ms │ 2. Multi-Channel Retrieval (in parallel, 2M -> 600 candidates)
-           │    - Channel A (ItemCF):         200 items similar to recent clicks
-           │    - Channel B (Two-Tower ANN):  250 items via HNSW vector search
-           │    - Channel C (Trending/Fresh): 150 popular + cold-start items
-           │    - Merge, deduplicate, remove seen/out-of-stock -> 420 candidates
-           ▼
-t =  40 ms │ 3. Coarse Ranking (optional lightweight model, 420 -> 100)
-           │    - Fast inner-product / small MLP prunes weak candidates
-           ▼
-t =  72 ms │ 4. Fine Ranking (DeepFM / DIN + Multi-Task, 100 -> scored 100)
-           │    - Fetch item features + cross with user history
-           │    - Predict pCTR, pCVR, and expected dwell time for each item
-           ▼
-t =  86 ms │ 5. Re-ranking & Business Rules (100 -> Top-5 shown)
-           │    - Combine multi-task scores -> MMR diversity -> creator/brand cap
-           │    - Inject 1 fresh exploration item at slot #4
-           ▼
-t =  95 ms │ 6. Response returned to client + Async Impression Log to Kafka
-```
-
-## Concrete Worked Example (Inside Ranking & Re-ranking)
-
-Suppose after retrieval and coarse ranking, the fine-ranking model scores the top candidates with a blended utility score:
-
-```text
-Score = 1.0 · pCTR + 4.0 · pCVR
-```
-
-| Item ID | Title | Category | Brand | pCTR | pCVR | Raw Score |
-| --- | --- | --- | --- | --- | --- | --- |
-| `i_10` | Carbon Trail Runner Pro | Running Shoes | Brand A | 0.14 | 0.030 | **0.260** |
-| `i_11` | Carbon Trail Runner Lite | Running Shoes | Brand A | 0.13 | 0.028 | **0.242** |
-| `i_12` | Road Marathon Shoe X | Running Shoes | Brand A | 0.12 | 0.025 | **0.220** |
-| `i_25` | Merino Trail Socks (3-Pack) | Accessories | Brand B | 0.11 | 0.024 | **0.206** |
-| `i_40` | GPS Running Watch S3 | Wearables | Brand C | 0.09 | 0.022 | **0.178** |
-| `i_99` | New Electrolyte Gel Pack *(fresh)* | Nutrition | Brand D | 0.05 | 0.010 | **0.090** |
-
-### What happens WITHOUT Re-ranking?
-
-Sorting strictly by `Raw Score` gives:
-`[i_10, i_11, i_12, i_25, i_40]`
-
-- Slots 1–3 are **three nearly identical running shoes from the same brand (Brand A)**.
-- If Alice is not ready to buy shoes right now, the entire first screen feels repetitive and wasted.
-- Fresh item `i_99` never gets exposure, so it remains stuck in cold start.
-
-### What happens WITH Re-ranking?
-
-Applying three simple re-ranking rules:
-1. **Brand scatter**: at most 1 item per brand in the top 3 slots.
-2. **MMR diversity**: penalize items from the same category as already selected items.
-3. **Cold-start exploration**: reserve slot #4 for a relevant fresh item (`i_99`).
-
-The final served Top-5 becomes:
-
-| Slot | Item ID | Why It Landed Here |
+| Elapsed | Step | What happens |
 | --- | --- | --- |
-| **1** | `i_10` (Carbon Trail Runner Pro) | Highest blended score (`0.260`) |
-| **2** | `i_25` (Merino Trail Socks) | High score (`0.206`) + different category & brand (`i_11`, `i_12` deferred) |
-| **3** | `i_40` (GPS Running Watch S3) | Complementary category + strong conversion value |
-| **4** | `i_99` (New Electrolyte Gel Pack) | Targeted cold-start exploration matching Alice's nutrition click |
-| **5** | `i_11` (Carbon Trail Runner Lite) | Strong second shoe option placed after diversity window |
+| 8 ms | Gather clues | Look up Alice's recent clicks and purchases. |
+| 28 ms | Retrieval | Gather 600 suggestions. Removing duplicates, items already seen and out-of-stock products leaves 420 candidates. |
+| 40 ms | Coarse ranking | A quick estimate narrows the list to 100. A smaller store could skip this step. |
+| 72 ms | Fine ranking | Estimate how likely Alice is to click and buy each of the 100 products. Sort by score. |
+| 86 ms | Re-ranking | Choose five items that work well together. |
+| 95 ms | Response | Send the ordered list to the app. |
 
-## Closing the Feedback Loop
+<details>
+<summary>Where did the 600 suggestions come from?</summary>
 
-The request does **not** end when the screen renders:
+Three searches run at the same time.
 
-1. **Impression Log**: The server logs `(request_id, user_id=u_42, shown_items=[i_10, i_25, i_40, i_99, i_11], positions=[1..5], model_version="ranker_v14", features_snapshot)`.
-2. **Action Log**: Alice scrolls past `i_10`, clicks `i_25` (socks), and buys it 2 minutes later.
-3. **Real-Time Feature Update (Seconds)**: A streaming job (e.g., Kafka + Flink) appends `i_25` to Alice's recent-click list in Redis and adds `i_25` to her purchased filter—so on her very next refresh, she immediately stops seeing the exact same socks and starts seeing related accessories.
-4. **Training Data Join (Hours/Daily)**: An offline pipeline joins impression logs with click/purchase logs using `request_id` to build labeled training rows (`i_25` = positive click + purchase; `i_10`, `i_40` = negative impressions) for tomorrow's model retrain.
+- [Item-based collaborative filtering](./fundamentals/collaborative-filtering) finds 200 products people often click alongside the ones Alice clicked.
+- A [two-tower model](./deep-learning/two-tower-retrieval) represents Alice's interests and each product as lists of numbers. A fast search finds 250 close matches.
+- The store adds 150 popular or new products, including a new energy gel with very few clicks.
 
-## Key Takeaways
+If the socks never make it into the 420 candidates, even a perfect ranking model can't put them second. It only gets to score what reaches it.
 
-- **No single model does everything**: Retrieval optimizes for *speed and coverage*, fine ranking optimizes for *calibrated probabilities*, and re-ranking optimizes for *user experience and business constraints*.
-- **State flows in a loop**: Today's serving logs become tomorrow's training labels—which is why clean logging and [leakage-free feature engineering](./evaluation-and-serving/feature-engineering-and-data) matter just as much as model architecture.
-- **Next steps**: Dive into [Feature Engineering & Sampling](./evaluation-and-serving/feature-engineering-and-data), [Online Serving & ANN Search](./evaluation-and-serving/serving-architecture-and-ann), or run a complete mini version of this pipeline in [Hands-On Lab: Mini Multi-Stage Recommender](./practical-tutorials/hands-on-mini-recsys).
+</details>
+
+## Why do the socks score fourth?
+
+Suppose the store awards one point for a click and four extra points for a purchase after that click. The store chose those weights to give purchases more influence. A **model** uses patterns from past visits to estimate the chances of each outcome.
+
+Here are the six highest scores. Both percentages describe what might happen each time the product appears on screen.
+
+| Product | Brand | Click | Click then buy | Score |
+| --- | --- | --- | --- | --- |
+| Pro shoes | A | 14% | 3% | 0.260 |
+| Lite shoes | A | 13% | 2.8% | 0.242 |
+| Road shoes | A | 12% | 2.5% | 0.220 |
+| Merino socks | B | 11% | 2.4% | **0.206** |
+| GPS watch | C | 9% | 2.2% | 0.178 |
+| New energy gel | D | 5% | 1% | 0.090 |
+
+For the socks, **0.11 + 4 × 0.024 = 0.206** points per display on average. The score tells us how to order products. The estimated chance of a purchase is still 2.4%.
+
+<details>
+<summary>How do these percentages relate to CTR and CVR?</summary>
+
+Imagine 1,000 similar displays of the socks. The model predicts about 110 clicks and 24 purchases after a click.
+
+- The predicted click-through rate (`pCTR`) is 110 out of 1,000, or 11%.
+- The predicted conversion rate **among clicks** (`pCVR`) is 24 out of 110, or about 21.8%.
+- The predicted chance of a click followed by a purchase **per display** (`pCTCVR`) is 24 out of 1,000, or 2.4%.
+
+So `pCTCVR = pCTR × pCVR`. The store uses `score = pCTR + 4 × pCTCVR`.
+
+</details>
+
+## Why do the socks appear second?
+
+Taking the five highest scores would put three pairs of shoes from brand A first. **Re-ranking** lets the store consider the products it has already picked.
+
+1. Fill the first three places in score order, skipping brands already picked. That gives **Pro shoes → merino socks → GPS watch**.
+2. Reserve fourth place for the highest-scoring new item related to Alice's interests. The **energy gel** fits her recent reading. Giving an unfamiliar product a chance like this is called **exploration**.
+3. Fill the last place with the highest remaining score, the **Lite shoes**. The brand limit only applied to the first three places.
+
+The socks moved up because the Lite and Road shoes shared the Pro shoes' brand. The socks still scored 0.206.
+
+## What can the app learn from Alice?
+
+Only the first three products appear on Alice's screen. Each display counts as an **impression**. Alice clicks the socks and buys them two minutes later.
+
+| Product | What the app observed |
+| --- | --- |
+| Pro shoes and GPS watch | Shown without a click. Alice's reasons are unknown. |
+| Merino socks | Shown, clicked and bought. |
+| Energy gel and Lite shoes | Sent to the app but never displayed. They don’t count as impressions. |
+
+On the next refresh, the store can use Alice's updated purchase history to hide the socks. Later, it can match displays to clicks and purchases by request and product ID. These examples help train the model to make better estimates on future visits.
+
+To see how products get onto the short list, start with [collaborative filtering](./fundamentals/collaborative-filtering). For more technical detail, explore [training data](./evaluation-and-serving/feature-engineering-and-data), [fast retrieval](./evaluation-and-serving/serving-architecture-and-ann) or the [Python lab](./practical-tutorials/hands-on-mini-recsys).

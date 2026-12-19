@@ -4,13 +4,26 @@ sidebar_position: 6
 
 # Glossaire des termes
 
-Un dictionnaire de référence rapide expliquant les algorithmes, concepts de données, biais et métriques couramment utilisés dans les systèmes de recommandation.
+## Premiers repères
+
+Retrouvez ces notions dans [l’exercice d’Alice](./first-recommendations).
+
+| Terme | Exemple en boutique |
+| --- | --- |
+| Utilisateur | La personne qui reçoit les recommandations, ici Alice. |
+| Article et catalogue | Une montre GPS est un article. L’ensemble des articles forme le catalogue. |
+| Interaction | Une action sur un article, comme le clic d’Alice sur les chaussettes de trail. |
+| Caractéristique | Une information utile pour une prédiction, comme la catégorie ou le prix des chaussures. |
+| Candidat | Un article qu’on envisage de recommander. La montre est l’un des quatre candidats. |
+| Score | Un nombre qui sert à classer les candidats. Le gel obtient 3 points grâce aux clics en commun. |
+| Top-K | Les K premiers articles du classement. Sans bonus, le Top-2 se compose du gel et de la montre. |
+| Modèle et entraînement | Un modèle prédit un résultat, comme un clic. Pendant l’entraînement, il apprend le poids de chaque indice à partir d’exemples passés. |
 
 ## Pipeline et architecture de serving
 
 - **Récupération (*Retrieval / Recall / Candidate Generation*)** : première étape d'un entonnoir de recommandation qui réduit rapidement des millions d'éléments du catalogue à quelques centaines de candidats pertinents sous des contraintes strictes de latence. Voir [Récupération Two-Tower](./deep-learning/two-tower-retrieval).
 - **Pré-classement (*Coarse Ranking / Pre-Ranking*)** : étape légère optionnelle située entre la récupération et le classement fin, qui élague les résultats de la récupération multi-canaux (par ex. 2 000 → 200) à l'aide de modèles rapides avant d'invoquer des réseaux de neurones lourds.
-- **Classement fin (*Fine Ranking*)** : étape centrale de scoring qui prédit précisément les probabilités d'engagement (`pCTR`, `pCVR`, temps de visionnage attendu) à partir de caractéristiques riches sur l'utilisateur, l'élément, la séquence et leurs croisements. Voir [Classement CTR et croisement de caractéristiques](./deep-learning/ctr-ranking).
+- Le **classement fin** utilise des informations détaillées sur chaque candidat et sur l’utilisateur pour estimer [la probabilité d’un clic](./deep-learning/ctr-ranking) ou le temps de visionnage attendu.
 - **Reclassement (*Re-ranking*)** : étape finale qui optimise conjointement **l'ensemble de la liste de sortie** plutôt que de scorer les éléments indépendamment — en appliquant la diversité (MMR/DPP), la déduplication, la dispersion par auteur/catégorie et les règles métier. Voir [Démarrage à froid et reclassement](./evaluation-and-serving/cold-start-and-reranking).
 - **ANN (*Approximate Nearest Neighbor*)** : algorithmes de recherche vectorielle approchée (tels que **HNSW** et **IVF-PQ**, implémentés dans FAISS ou Milvus) qui trouvent en quelques millisecondes les embeddings d'éléments les plus proches sans parcourir tout le catalogue.
 - **Feature Store** : couche centralisée de stockage et de serving (combinant souvent des entrepôts hors ligne et des bases en ligne à faible latence comme Redis) qui fournit des caractéristiques utilisateur, élément et temps réel cohérentes aussi bien pour l'entraînement que pour l'inférence en ligne.
@@ -21,7 +34,7 @@ Un dictionnaire de référence rapide expliquant les algorithmes, concepts de do
 
 - **Retour explicite (*Explicit Feedback*)** : notes ou préférences directement exprimées par l'utilisateur (par ex. 1 à 5 étoiles, pouce levé/baissé). Grande clarté, mais très forte parcimonie.
 - **Retour implicite (*Implicit Feedback*)** : signaux comportementaux passifs (clics, vues, temps de consultation, ajouts au panier, achats, *skips*). Abondants mais bruités — l'absence de clic n'implique pas toujours un rejet.
-- **Impression** : événement journalisé enregistrant qu'un élément spécifique a effectivement été affiché à un utilisateur à une position donnée dans une requête. Indispensable pour construire des exemples négatifs non biaisés et mesurer le CTR.
+- Une **impression** correspond à l’affichage d’un article à une position donnée sur l’écran. Alice peut le faire défiler sans le remarquer. L’absence de clic en dit donc peu sur ses goûts.
 - **Négatif difficile (*Hard Negative*)** : exemple négatif d'entraînement qui ressemble superficiellement aux éléments positifs (par ex. un élément vu mais ignoré par l'utilisateur, ou issu de la même catégorie) et contraint le modèle à apprendre des frontières de décision plus nettes.
 - **Négatifs dans le batch (*In-Batch Negatives*)** : technique d'entraînement pour les modèles Two-Tower où les éléments positifs des autres utilisateurs du même mini-batch sont réutilisés comme échantillons négatifs, évitant un calcul softmax coûteux sur l'ensemble du catalogue.
 - **Correction LogQ** : soustraction de `log(P(item))` aux logits d'entraînement lors de l'échantillonnage de négatifs dans le batch afin d'éviter que les éléments populaires ne soient excessivement pénalisés en tant que négatifs.
@@ -59,7 +72,7 @@ Un dictionnaire de référence rapide expliquant les algorithmes, concepts de do
 - **Precision@K / Recall@K** : métriques hors ligne d'exactitude Top-K — Precision@K mesure la proportion d'éléments recommandés qui sont pertinents ; Recall@K mesure la proportion de tous les éléments pertinents capturés dans la liste Top-K. Voir [Métriques d'évaluation](./evaluation-and-serving/evaluation-metrics).
 - **NDCG@K (*Normalized Discounted Cumulative Gain*)** : métrique de classement sensible à la position qui récompense le placement des éléments très pertinents en haut d'une liste Top-K.
 - **MRR (*Mean Reciprocal Rank*)** : moyenne de `1 / rang` du *premier* élément pertinent sur l'ensemble des utilisateurs.
-- **AUC / GAUC** : le ROC-AUC global mesure le classement par paires sur l'ensemble des échantillons ; le **GAUC (*Group AUC*)** calcule l'AUC par utilisateur puis en fait une moyenne pondérée, ce qui s'aligne beaucoup mieux sur le CTR en ligne d'un flux.
-- **LogLoss (Entropie croisée binaire)** : mesure à quel point les probabilités prédites sont bien calibrées par rapport aux taux d'occurrence réels.
+- L’**AUC** indique à quelle fréquence un article ayant reçu un clic devance un autre article affiché qui n’en a reçu aucun. Les égalités comptent pour moitié. Le **GAUC** fait la moyenne des AUC calculées par groupe, souvent par utilisateur.
+- La **perte logarithmique (LogLoss ou entropie croisée binaire)** pénalise surtout les erreurs commises avec une forte confiance. Plus elle est faible, mieux c’est.
 - **Couverture du catalogue et ILD** : métriques d'écosystème au-delà de la précision, mesurant quelle fraction du catalogue reçoit des impressions (**Couverture**) et à quel point les éléments sont variés au sein d'une même liste de recommandations (**ILD**, *Intra-List Diversity*).
 - **Test A/B et Test A/A** : expériences en ligne randomisées comparant un algorithme de traitement à une référence de contrôle sur du trafic réel (**A/B**), ou comparant deux variantes identiques pour valider la répartition du trafic et la fiabilité de la journalisation (**A/A**).

@@ -3,10 +3,10 @@
     "message": "RecSys Docs"
   },
   "homepage.hero.tagline": {
-    "message": "Guía práctica de algoritmos modernos de recomendación"
+    "message": "¿Cómo deciden las aplicaciones qué recomendarte?"
   },
   "homepage.hero.startReading": {
-    "message": "Comenzar a leer"
+    "message": "Empieza por lo básico"
   },
   "homepage.meta.title": {
     "message": "RecSys Docs"
@@ -14,23 +14,23 @@
   "homepage.meta.description": {
     "message": "Documentación sobre algoritmos de recomendación, recuperación, ranking y evaluación."
   },
-  "homepage.features.foundations.title": {
-    "message": "Fundamentos Clásicos"
+  "homepage.features.exercise.title": {
+    "message": "Elige dos productos"
   },
-  "homepage.features.foundations.description": {
-    "message": "Comprende el Filtrado Colaborativo, los métodos Basados en Contenido y la Factorización de Matrices (SVD, ALS, BPR) con matemáticas claras y compromisos prácticos."
+  "homepage.features.exercise.description": {
+    "message": "Usa unos pocos clics para recomendarle artículos de running a Alice. Cambia una regla y observa cómo cambia el orden."
   },
-  "homepage.features.deepLearning.title": {
-    "message": "Recuperación y Ranking Profundos"
+  "homepage.features.walkthrough.title": {
+    "message": "De dos millones a cinco"
   },
-  "homepage.features.deepLearning.description": {
-    "message": "Explora la recuperación ANN de Dos Torres, los modelos de CTR con cruce de características (FM, DeepFM, DCN) y arquitecturas secuenciales con atención como DIN y SASRec."
+  "homepage.features.walkthrough.description": {
+    "message": "Sigue una solicitud en una tienda más grande. Descubre por qué unos calcetines que quedaron en cuarto lugar aparecen en el segundo puesto."
   },
   "homepage.features.evaluation.title": {
-    "message": "Evaluación y Producción"
+    "message": "¿Fueron útiles las recomendaciones?"
   },
   "homepage.features.evaluation.description": {
-    "message": "Mide el rendimiento con Recall@K, NDCG, GAUC y pruebas A/B en línea, y aborda el arranque en frío y el re-ranking de diversidad por lista (MMR, DPP)."
+    "message": "Compara las recomendaciones con los productos en los que Alice hizo clic la semana siguiente. Descubre qué puedes deducir de esos clics y qué queda por saber."
   },
   "theme.ErrorPageContent.title": {
     "message": "Esta página ha fallado.",

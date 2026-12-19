@@ -1,70 +1,67 @@
 ---
 sidebar_position: 1
 slug: /intro
+sidebar_label: 여기서 시작하기
 ---
 
-# 추천 알고리즘 개요
+# 추천 시스템이란 무엇일까요?
 
-추천 시스템은 특정 컨텍스트에서 어떤 아이템(상품, 기사, 동영상, 음악 또는 사용자 연결)이 특정 사용자에게 가장 관련성이 높은지 예측합니다. 현대 프로덕션 추천 시스템은 단일 거대 모델에 의존하기보다, 수백만 개 이상의 후보 아이템 사이에서 관련성, 지연 시간(latency), 다양성의 균형을 맞추기 위해 **다단계 퍼널 아키텍처(Multi-Stage Funnel Architecture)**를 사용합니다.
+Alice가 스포츠용품 매장 앱을 엽니다. 검색창에 아무것도 입력하지 않았는데 첫 줄에 벌써 GPS 시계가 보입니다. 어떻게 시계가 여기에 나타났을까요?
 
-## 다단계 파이프라인
+**추천 시스템**(RecSys)은 무엇을 어떤 순서로 권할지 정하는 방식입니다. 음악 앱에서는 다음에 들려줄 곡을 고르고, 쇼핑 앱에서는 ‘이런 상품은 어떠세요?’ 아래 두 칸에 들어갈 상품을 고릅니다.
 
-엄격한 지연 시간 예산(일반적으로 엔드투엔드 50–200 ms) 내에서 사용자 요청을 처리할 때, 수백만 개 카탈로그의 모든 아이템을 무거운 신경망으로 점수를 매기는 것은 현실적으로 불가능합니다. 대신 시스템은 단계적으로 후보군을 좁혀 나갑니다.
+[Alice에게 추천할 상품 두 개를 직접 골라 보세요.](./first-recommendations) 덧셈만 알면 됩니다.
 
-```text
-전체 아이템 카탈로그 (10^6 - 10^8 아이템)
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 1. 리트리벌 / 리콜 (10^2 - 10^3)         │  고속 후보군 생성 (CF, 투타워 + ANN, 규칙)
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 2. 1차 랭킹 (선택 사항, ~10^2)           │  경량 모델로 다중 채널 후보 빠르게 필터링
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 3. 정밀 랭킹 (~10 - 50)                 │  풍부한 피처 교차 / 시퀀스 모델 (DeepFM, DCN, DIN)
-└─────────────────────────────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────┐
-│ 4. 리랭킹 (최종 노출 Top-K)              │  다양성 (MMR/DPP), 비즈니스 규칙, 중복 제거, 노출 제어
-└─────────────────────────────────────────┘
-```
+## 매장은 무엇을 알 수 있을까요?
 
-### 단계별 핵심 역할
+추천을 받는 사람을 **사용자**, 매장이 추천할 수 있는 상품 하나하나를 **아이템**, 모든 아이템을 모아 놓은 것을 **카탈로그**라고 합니다.
 
-| 단계 | 목표 | 일반적 후보 규모 | 주요 알고리즘 |
-| --- | --- | --- | --- |
-| **리트리벌 (Retrieval / Recall)** | 매우 낮은 지연 시간으로 관련 아이템의 커버리지 극대화 | 수백만 → 수백 | ItemCF, Swing, 행렬 분해, 투타워 + ANN |
-| **1차 랭킹 (Coarse Ranking)** | 다중 채널 리콜 결과를 저비용으로 필터링 | 수천 → 수백 | 로지스틱 회귀, 경량 MLP, 지식 증류 모델 |
-| **정밀 랭킹 (Fine Ranking)** | 구체적인 참여 목표(CTR, CVR, 시청 시간)를 정확히 예측 | 수백 → 수십 | FM, Wide & Deep, DeepFM, DCN, DIN, 멀티태스크(MMoE) |
-| **리랭킹 (Re-ranking)** | 개별 점수가 아닌 전체 리스트 단위의 사용자 경험 최적화 | 수십 → 최종 Top-K | MMR, DPP, Listwise Transformer, 비즈니스 제약 조건 |
+Alice는 Pro 러닝화와 트레일 양말을 클릭했습니다. 클릭 한 번이 사용자와 아이템 사이에서 일어난 **상호작용**의 한 예입니다. 이런 기록에서 무엇을 알 수 있을까요?
 
-## 명시적 피드백 vs. 암시적 피드백
+| 일어난 일 | 매장이 알 수 있는 것 |
+| --- | --- |
+| Alice가 양말에 별 다섯 개를 줬습니다. | 마음에 든다고 직접 표현했습니다. 이런 반응을 **명시적 피드백**이라고 합니다. |
+| 러닝화를 클릭했습니다. | 신발이 마음에 들었을 수도 있고 가격만 확인했을 수도 있습니다. 이런 행동을 **암시적 피드백**이라고 합니다. |
+| 시계를 한 번도 클릭하지 않았습니다. | 시계를 볼 기회는 있었을까요? 클릭 기록이 없다는 사실만으로는 알 수 있는 게 거의 없습니다. |
 
-추천 모델은 크게 두 가지 유형의 사용자 신호로부터 선호도를 학습합니다.
+쇼핑하는 상황도 중요합니다. 오늘은 Alice가 선물을 고르는 중일 수도 있습니다. 추천은 **지금 이 순간** 무엇이 도움이 될지 예상해 보는 일입니다.
 
-- **명시적 피드백(Explicit Feedback)**: 1–5점 별점, 좋아요/싫어요, 리뷰 등 사용자가 선호를 직접 표현한 데이터입니다. 신호의 명확성은 높지만, 대부분의 사용자가 적극적으로 평점을 남기지 않기 때문에 데이터가 매우 희소합니다.
-- **암시적 피드백(Implicit Feedback)**: 클릭, 조회, 체류 시간, 장바구니 담기, 구매, 건너뛰기 같은 행동 로그입니다. 데이터양이 풍부하고 실제 행동을 잘 반영하지만 노이즈가 많습니다(클릭하지 않았다고 반드시 싫어하는 것은 아니며, 클릭도 실수일 수 있습니다).
+## 왜 시계를 추천했을까요?
 
-현대 대규모 추천 시스템은 주로 **암시적 피드백**을 기반으로 하며, 멀티태스크 학습(Multi-Task Learning)을 통해 클릭, 완주, 좋아요, 구매 등 여러 목표를 함께 최적화하는 경우가 많습니다.
+두 칸에 들어갈 상품을 고르는 세 가지 방법을 살펴봅시다.
 
-## 문서 로드맵
+| 규칙 | 추천할 만한 상품 | 이유 |
+| --- | --- | --- |
+| 인기 상품을 보여 준다 | 요가 매트 | 이번 주에 많은 사람이 클릭했습니다. |
+| 상품의 특징을 비교한다 | Lite 러닝화 | Alice가 클릭한 Pro 러닝화와 같은 카테고리에 속합니다. |
+| 관심사가 비슷한 사람을 찾는다 | GPS 시계 | Alice와 같은 러닝화와 양말을 클릭한 사람이 시계도 클릭했습니다. |
 
-- **엔드투엔드 직관**: [추천 요청의 처리 과정](./request-walkthrough) — 구체적인 수치와 함께 실제 사용자 요청 1건이 모든 단계를 거치는 과정을 추적합니다.
-- **기초 알고리즘**: [협업 필터링](./fundamentals/collaborative-filtering), [콘텐츠 기반 필터링](./fundamentals/content-based), [행렬 분해](./fundamentals/matrix-factorization).
-- **딥러닝 모델**: [투타워 리트리벌](./deep-learning/two-tower-retrieval), [CTR 및 피처 교차 랭킹](./deep-learning/ctr-ranking), [시퀀셜 추천](./deep-learning/sequential-recommendation).
-- **평가 및 프로덕션**: [평가 지표](./evaluation-and-serving/evaluation-metrics), [콜드 스타트 및 리랭킹](./evaluation-and-serving/cold-start-and-reranking), [피처 엔지니어링 및 샘플링](./evaluation-and-serving/feature-engineering-and-data), [온라인 서빙 및 ANN 검색](./evaluation-and-serving/serving-architecture-and-ann), [편향 및 트러블슈팅 플레이북](./evaluation-and-serving/debugging-and-biases).
-- **실전 튜토리얼**: [엔드투엔드 구현 가이드](./practical-tutorials/end-to-end-implementation), [이커머스 추천](./practical-tutorials/ecommerce-recommendation), [숏폼 동영상 피드](./practical-tutorials/short-video-feed), [뉴스 및 소셜 피드](./practical-tutorials/news-and-social-feed), [핸즈온 실습: 미니 다단계 추천 시스템](./practical-tutorials/hands-on-mini-recsys).
-- **용어집**: [추천 시스템 용어집](./glossary).
-- **참고 문헌**: [심화 학습 및 논문 색인](./references).
+첫 번째 방법은 모두에게 같은 상품을 추천합니다. 이렇게 다른 방법의 성과를 비교할 때 기준으로 삼는 간단한 방법을 **베이스라인**이라고 합니다. 처음 온 손님에 대해 아는 게 없는 [콜드 스타트](./evaluation-and-serving/cold-start-and-reranking) 상황에서도 인기순으로 추천할 수 있습니다.
 
-## 참고 문헌
+나머지 두 방법은 Alice에게 맞게 추천 목록을 바꿉니다. 이를 **개인화**라고 합니다. 상품의 특징을 비교하는 방법은 [콘텐츠 기반 필터링](./fundamentals/content-based), 여러 사람의 행동에서 공통점을 찾는 방법은 [협업 필터링](./fundamentals/collaborative-filtering)입니다. 두 방법을 함께 쓸 수도 있습니다.
 
-- Ricci, F., Rokach, L., & Shapira, B. (Eds.). *Recommender Systems Handbook*. Springer.
-- Aggarwal, C. C. (2016). *Recommender Systems: The Textbook*. Springer.
-- Covington, P., Adams, J., & Sargin, E. (2016). [Deep Neural Networks for YouTube Recommendations](https://doi.org/10.1145/2959100.2959190). *ACM RecSys 2016*.
+## 어떤 상품을 보여 줄지 어떻게 정할까요?
+
+1. **후보 검색** 단계에서 추천할 만한 상품을 추립니다. 이렇게 고른 상품을 **후보**라고 합니다. 다른 사람과 공통으로 클릭한 상품 덕분에 시계도 후보에 들어갔습니다.
+2. **랭킹** 단계에서 후보마다 점수를 매겨 높은 순으로 정렬합니다. 점수는 매장의 목표에 따라 달라집니다. 호기심에 많이 클릭하는 상품도 구매가 목표라면 순위가 낮아질 수 있습니다.
+3. **리랭킹** 단계에서 목록 전체를 살펴봅니다. 첫 두 자리에 거의 똑같은 러닝화가 있다면 하나를 시계로 바꿔 선택의 폭을 넓힐 수 있습니다.
+
+목록을 본 Alice의 행동은 다음 추천의 단서가 됩니다. 여기서 주의할 점이 있습니다. 매장이 계속 러닝화만 보여 주면 Alice는 시계보다 러닝화를 클릭할 기회가 훨씬 많아집니다. 그러면 매장은 Alice가 정말로 러닝화를 더 좋아하는지 확인해 보지도 못한 채 점점 더 그렇게 믿게 될 수 있습니다.
+
+## 다음에 읽을 내용
+
+1. [첫 추천 만들기](./first-recommendations)에서 클릭 수를 세고 규칙 하나를 바꾸면 2위가 어떻게 달라지는지 확인해 보세요.
+2. [큰 매장에서 추천 요청 한 건이 처리되는 과정](./request-walkthrough)을 따라가며 상품 200만 개가 어떻게 5개로 줄어드는지 살펴보세요.
+3. Alice가 다음 주에 클릭한 상품으로 [결과를 확인해 보세요](./evaluation-and-serving/evaluation-metrics).
+
+Python을 조금 안다면 [직접 코드를 실행하는 실습](./practical-tutorials/hands-on-mini-recsys)도 해 보세요. 생소한 단어는 [용어집](./glossary)에서 찾아볼 수 있습니다.
+
+<details>
+<summary>기술 가이드 살펴보기</summary>
+
+- **과거 행동에서 학습하기** · [행렬 분해](./fundamentals/matrix-factorization), [투타워 후보 검색](./deep-learning/two-tower-retrieval), [클릭 예측](./deep-learning/ctr-ranking), [순차 추천](./deep-learning/sequential-recommendation)
+- **서비스 운영하기** · [학습 데이터](./evaluation-and-serving/feature-engineering-and-data), [빠른 후보 검색](./evaluation-and-serving/serving-architecture-and-ann), [편향과 문제 해결](./evaluation-and-serving/debugging-and-biases)
+- **시스템 만들기** · [구현 가이드](./practical-tutorials/end-to-end-implementation), [온라인 쇼핑](./practical-tutorials/ecommerce-recommendation), [숏폼 동영상](./practical-tutorials/short-video-feed), [뉴스와 소셜 피드](./practical-tutorials/news-and-social-feed)
+- **더 읽어 보기** · [논문, 도서, 데이터셋](./references)
+
+</details>

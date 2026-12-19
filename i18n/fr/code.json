@@ -3,10 +3,10 @@
     "message": "RecSys Docs"
   },
   "homepage.hero.tagline": {
-    "message": "Un guide pratique des algorithmes de recommandation modernes"
+    "message": "Comment les applications décident-elles quoi vous recommander ?"
   },
   "homepage.hero.startReading": {
-    "message": "Commencer la lecture"
+    "message": "Commencer par les bases"
   },
   "homepage.meta.title": {
     "message": "RecSys Docs"
@@ -14,23 +14,23 @@
   "homepage.meta.description": {
     "message": "Documentation sur les algorithmes de recommandation : récupération, classement, modélisation séquentielle et évaluation."
   },
-  "homepage.features.foundations.title": {
-    "message": "Fondements classiques"
+  "homepage.features.exercise.title": {
+    "message": "Choisissez deux produits"
   },
-  "homepage.features.foundations.description": {
-    "message": "Maîtrisez le filtrage collaboratif, les méthodes basées sur le contenu et la factorisation matricielle (SVD, ALS, BPR) avec des mathématiques claires et des compromis pratiques."
+  "homepage.features.exercise.description": {
+    "message": "Appuyez-vous sur quelques clics pour recommander du matériel de course à Alice. Modifiez une règle et observez le nouveau classement."
   },
-  "homepage.features.deepLearning.title": {
-    "message": "Récupération et classement profonds"
+  "homepage.features.walkthrough.title": {
+    "message": "De deux millions à cinq"
   },
-  "homepage.features.deepLearning.description": {
-    "message": "Explorez la récupération ANN Two-Tower, les modèles CTR à croisement de caractéristiques (FM, DeepFM, DCN) et les architectures séquentielles à attention comme DIN et SASRec."
+  "homepage.features.walkthrough.description": {
+    "message": "Suivez une requête dans une boutique plus grande. Découvrez pourquoi des chaussettes classées quatrièmes apparaissent en deuxième position."
   },
   "homepage.features.evaluation.title": {
-    "message": "Évaluation et mise en production"
+    "message": "Les suggestions étaient-elles utiles ?"
   },
   "homepage.features.evaluation.description": {
-    "message": "Mesurez les performances avec Recall@K, NDCG, GAUC et les tests A/B en ligne, et relevez les défis du démarrage à froid et du reclassement pour la diversité (MMR, DPP)."
+    "message": "Comparez les recommandations aux produits sur lesquels Alice a cliqué la semaine suivante. Que peut-on déduire de ces clics ?"
   },
   "theme.ErrorPageContent.title": {
     "message": "Cette page a planté.",

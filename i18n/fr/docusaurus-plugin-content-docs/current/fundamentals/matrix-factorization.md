@@ -4,9 +4,26 @@ sidebar_position: 3
 
 # Factorisation matricielle
 
-La **factorisation matricielle (*Matrix Factorization*, MF)** projette à la fois les utilisateurs et les éléments dans un **espace de facteurs latents** partagé de faible dimension `k` (généralement 32 à 256). Au lieu de mémoriser des chevauchements creux par paires, MF apprend des embeddings denses capables de généraliser à des paires utilisateur–élément jamais observées.
+Comment attribuer un score à la montre GPS pour Alice alors que la case est vide dans le [tableau des clics](./collaborative-filtering) ? La **factorisation matricielle (MF)** apprend à construire deux tableaux plus petits à partir des clics. Le premier associe à chaque personne une courte liste de nombres, ou **vecteur**. Le second associe à chaque produit un vecteur de même longueur. On appelle ces vecteurs appris des **embeddings**.
 
-## Formulation centrale
+## De deux vecteurs à un score
+
+Supposons que le vecteur d’Alice soit `[2, 1]`. Pour le comparer à celui d’un produit, multipliez les nombres qui occupent la même position, puis additionnez les résultats. C’est le **produit scalaire**.
+
+| Produit | Vecteur d’exemple | Score pour Alice |
+| --- | --- | --- |
+| Gel énergétique | `[3, 0]` | `2 × 3 + 1 × 0 = 6` |
+| Montre GPS | `[0, 3]` | `2 × 0 + 1 × 3 = 3` |
+
+Pour Alice, le gel arrive en tête. Pour une personne dont le vecteur est `[1, 2]`, les scores s’inversent et la montre passe devant. Ces nombres fictifs illustrent le classement. Un score de 6 n’a pas de sens précis à lui seul.
+
+## D’où viennent ces nombres ?
+
+Pendant l’**entraînement**, le modèle ajuste les vecteurs à plusieurs reprises pour mieux refléter les comportements passés. Une méthode consiste à favoriser le classement d’un produit qui a reçu un clic devant un autre qui n’en a pas reçu. Si Carol clique sur la montre, l’entraînement peut modifier le vecteur de la montre. Le score pour Alice peut changer lui aussi, car la montre a le même vecteur pour tout le monde.
+
+Chaque position du vecteur est un **facteur latent**. Elle traduit un motif appris à partir des données, parfois difficile à nommer aussi simplement que « course à pied ». Dans les formules qui suivent, `k` est le nombre de facteurs par vecteur. Ici, `k = 2`.
+
+## Formules et méthodes d’entraînement (facultatif)
 
 Étant donné une matrice d'interactions creuse `R` de dimensions `|U| × |I|`, la factorisation matricielle approche chaque entrée par le produit scalaire d'un vecteur latent utilisateur `p_u` et d'un vecteur latent élément `q_i`, souvent enrichi de termes de biais global et par entité :
 
@@ -26,7 +43,7 @@ r_hat(u, i) = μ + b_u + b_i + dot(p_u, q_i)
 Pour des notes explicites, on minimise l'erreur quadratique régularisée sur les entrées observées `(u, i) ∈ Ω` :
 
 ```text
-L = Σ_{(u, i) ∈ Ω} (r(u, i) - r_hat(u, i))^2 + λ · (‖p_u‖^2 + ‖q_i‖^2 + b_u^2 + b_i^2)
+L = Σ_{(u, i) ∈ Ω} [(r(u, i) - r_hat(u, i))^2 + λ · (‖p_u‖^2 + ‖q_i‖^2 + b_u^2 + b_i^2)]
 ```
 
 Optimisé via la **descente de gradient stochastique (SGD)** ou les **moindres carrés alternés (ALS)**.

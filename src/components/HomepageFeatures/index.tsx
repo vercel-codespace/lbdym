@@ -14,44 +14,43 @@ type FeatureItem = {
 const FeatureList: FeatureItem[] = [
   {
     title: (
-      <Translate id="homepage.features.foundations.title">
-        Classical Foundations
+      <Translate id="homepage.features.exercise.title">
+        Pick two products
       </Translate>
     ),
-    to: '/docs/fundamentals/collaborative-filtering',
+    to: '/docs/first-recommendations',
     description: (
-      <Translate id="homepage.features.foundations.description">
-        Understand Collaborative Filtering, Content-Based methods, and Matrix
-        Factorization (SVD, ALS, BPR) with clear math and practical trade-offs.
+      <Translate id="homepage.features.exercise.description">
+        Use a few clicks to recommend running gear to Alice. Change one rule
+        and watch the order change.
       </Translate>
     ),
   },
   {
     title: (
-      <Translate id="homepage.features.deepLearning.title">
-        Deep Retrieval & Ranking
+      <Translate id="homepage.features.walkthrough.title">
+        From two million to five
       </Translate>
     ),
-    to: '/docs/deep-learning/two-tower-retrieval',
+    to: '/docs/request-walkthrough',
     description: (
-      <Translate id="homepage.features.deepLearning.description">
-        Explore Two-Tower ANN retrieval, feature-crossing CTR models (FM,
-        DeepFM, DCN), and sequential attention architectures like DIN and
-        SASRec.
+      <Translate id="homepage.features.walkthrough.description">
+        Follow a request through a larger shop. Find out why socks that
+        scored fourth appear second on the screen.
       </Translate>
     ),
   },
   {
     title: (
       <Translate id="homepage.features.evaluation.title">
-        Evaluation & Production
+        Were the picks useful?
       </Translate>
     ),
     to: '/docs/evaluation-and-serving/evaluation-metrics',
     description: (
       <Translate id="homepage.features.evaluation.description">
-        Measure performance with Recall@K, NDCG, GAUC, and online A/B tests,
-        and tackle cold start and listwise diversity re-ranking (MMR, DPP).
+        Check the recommendations against what Alice clicked the following week.
+        Learn what those clicks can and can’t tell you.
       </Translate>
     ),
   },
